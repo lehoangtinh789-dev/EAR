@@ -2317,6 +2317,65 @@
       padding: 5px 3px;
     }
 
+
+    /* iPhone dọc: ô số gọn hơn, thanh kéo chiếm trọn hàng bên dưới. */
+    @media screen and (max-width: 600px) and (orientation: portrait) {
+      #dose-modal .med-dose-entry-row,
+      #fluid-volume-modal .med-fluid-entry-row {
+        display: grid !important;
+        align-items: center !important;
+        gap: 7px 8px !important;
+        padding-top: 9px !important;
+      }
+      #dose-modal .med-dose-entry-row {
+        grid-template-columns: minmax(0, 1fr) auto auto !important;
+        grid-template-areas:
+          "number unit action"
+          "slider slider slider" !important;
+      }
+      #fluid-volume-modal .med-fluid-entry-row {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-areas:
+          "number action"
+          "slider slider" !important;
+      }
+      #dose-modal #modal-custom-dose,
+      #fluid-volume-modal #fvol-custom-input {
+        grid-area: number !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        box-sizing: border-box !important;
+        padding: 7px 10px !important;
+        font-size: 15px !important;
+      }
+      #dose-modal #modal-drug-unit {
+        grid-area: unit !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+      }
+      #dose-modal .med-dose-entry-row > button,
+      #fluid-volume-modal .med-fluid-entry-row > button {
+        grid-area: action !important;
+        min-width: 66px !important;
+        min-height: 42px !important;
+        padding: 7px 10px !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+      }
+      #dose-modal .med-bento-range,
+      #fluid-volume-modal .med-bento-range {
+        grid-area: slider !important;
+        width: 100% !important;
+        height: 6px !important;
+        margin: 7px 2px 5px !important;
+        min-width: 0 !important;
+        display: block !important;
+      }
+    }
+
 </style>
 </head>
 <body class="min-h-dvh flex flex-col overflow-x-hidden">
@@ -10393,6 +10452,13 @@
           // Các ô chưa gắn vào DOM hoàn chỉnh hoặc đang ẩn sẽ được xử lý ở lần observer tiếp theo.
           if (!input.isConnected) return;
           input.dataset.medRangeReady = 'true';
+
+          // Đánh dấu hàng nhập của hai modal để bố trí riêng trên iPhone dọc.
+          if (input.id === 'modal-custom-dose') {
+            input.parentElement?.classList.add('med-dose-entry-row');
+          } else if (input.id === 'fvol-custom-input') {
+            input.parentElement?.classList.add('med-fluid-entry-row');
+          }
 
           const cfg = rangeConfig(input);
           const explicitMin = input.hasAttribute('min') ? Number(input.min) : cfg.min;
