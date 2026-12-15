@@ -2143,6 +2143,180 @@
       background-color: transparent !important;
     }
 
+
+    /* ================================================================
+       Clinical Bento UI — Thuốc / TCI / Dịch truyền / Xuất nhập
+       Chỉ tác động trong các phân hệ này, không thay đổi phần khác.
+       ================================================================ */
+    #section-meds-fluids {
+      --med-bento-bg: #ffffff;
+      --med-bento-border: #dbe4ee;
+      --med-bento-ink: #263445;
+      --med-bento-muted: #64748b;
+      --med-bento-accent: #0d9488;
+    }
+    #section-meds-fluids #tab-panel-bolus,
+    #section-meds-fluids #tab-panel-infusion,
+    #section-meds-fluids #tab-panel-fluids {
+      gap: 12px !important;
+    }
+    #section-meds-fluids #tab-panel-infusion > .bg-slate-900\/90,
+    #section-meds-fluids #tab-panel-infusion > .flex-1.bg-slate-900\/90,
+    #section-meds-fluids #tab-panel-fluids > .grid.grid-cols-3,
+    #section-meds-fluids #tab-panel-fluids > div.bg-slate-900\/90,
+    #section-meds-fluids #bolus-summary-list,
+    #section-meds-fluids #infusion-list,
+    #section-meds-fluids #fluid-in-list {
+      border: 1px solid var(--med-bento-border) !important;
+      border-radius: 15px !important;
+      box-shadow: 0 2px 9px rgba(15,23,42,.045), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    #section-meds-fluids #tab-panel-infusion > .bg-slate-900\/90,
+    #section-meds-fluids #tab-panel-infusion > .flex-1.bg-slate-900\/90,
+    #section-meds-fluids #tab-panel-fluids > .grid.grid-cols-3,
+    #section-meds-fluids #tab-panel-fluids > div.bg-slate-900\/90 {
+      background: var(--med-bento-bg) !important;
+      border-color: var(--med-bento-border) !important;
+      padding: 11px !important;
+    }
+    #section-meds-fluids #tab-panel-infusion label,
+    #section-meds-fluids #tab-panel-fluids label {
+      color: var(--med-bento-muted) !important;
+      font: 700 11px/1.25 'Inter',sans-serif !important;
+      letter-spacing: .01em;
+      margin-bottom: 5px !important;
+    }
+    #section-meds-fluids #inf-drug,
+    #section-meds-fluids #inf-rate,
+    #section-meds-fluids input[type=number],
+    #section-meds-fluids select {
+      box-sizing: border-box !important;
+      min-height: 36px !important;
+      border: 1px solid var(--med-bento-border) !important;
+      border-radius: 10px !important;
+      background: var(--med-bento-bg) !important;
+      color: var(--med-bento-ink) !important;
+      font: 750 15px/1.25 'Inter',sans-serif !important;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px 2px rgba(15,23,42,.025);
+    }
+    #section-meds-fluids #inf-rate,
+    #section-meds-fluids input[type=number] {
+      padding: 7px 9px !important;
+    }
+    #section-meds-fluids #inf-drug,
+    #section-meds-fluids select { padding: 7px 9px !important; }
+    #section-meds-fluids input[type=number]:focus,
+    #section-meds-fluids select:focus {
+      outline: none !important;
+      border-color: var(--med-bento-accent) !important;
+      box-shadow: 0 0 0 3px rgba(13,148,136,.12) !important;
+    }
+    #section-meds-fluids .med-bento-field {
+      min-width: 0;
+      padding: 9px 10px 8px;
+      border: 1px solid var(--med-bento-border);
+      border-radius: 13px;
+      background: var(--med-bento-bg);
+      box-shadow: 0 2px 8px rgba(15,23,42,.04), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    #section-meds-fluids .med-bento-field:focus-within {
+      border-color: var(--med-bento-accent);
+      box-shadow: 0 0 0 3px rgba(13,148,136,.12), 0 3px 10px rgba(15,23,42,.05);
+    }
+    .med-bento-range {
+      display: block !important;
+      width: 100% !important;
+      height: 5px !important;
+      margin: 8px 0 1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      background: linear-gradient(90deg,var(--med-range-accent,#0d9488),#cbd5e1 72%) !important;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    .med-bento-range::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--med-range-accent,#0d9488);
+      border: 3px solid #fff;
+      box-shadow: 0 1px 5px rgba(15,23,42,.25);
+    }
+    .med-bento-range::-moz-range-thumb {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--med-range-accent,#0d9488);
+      border: 3px solid #fff;
+      box-shadow: 0 1px 5px rgba(15,23,42,.25);
+    }
+    body:not(.light-mode) #section-meds-fluids {
+      --med-bento-bg: #172334;
+      --med-bento-border: #334155;
+      --med-bento-ink: #f1f5f9;
+      --med-bento-muted: #aab8ca;
+      --med-bento-accent: #2dd4bf;
+    }
+    body:not(.light-mode) #section-meds-fluids #tab-panel-infusion > .bg-slate-900\/90,
+    body:not(.light-mode) #section-meds-fluids #tab-panel-infusion > .flex-1.bg-slate-900\/90,
+    body:not(.light-mode) #section-meds-fluids #tab-panel-fluids > .grid.grid-cols-3,
+    body:not(.light-mode) #section-meds-fluids #tab-panel-fluids > div.bg-slate-900\/90 {
+      background: #172334 !important;
+      border-color: #334155 !important;
+    }
+    body:not(.light-mode) #section-meds-fluids #inf-drug,
+    body:not(.light-mode) #section-meds-fluids #inf-rate,
+    body:not(.light-mode) #section-meds-fluids input[type=number],
+    body:not(.light-mode) #section-meds-fluids select {
+      background: #1e3440 !important;
+      border-color: #315b60 !important;
+      color: #e2f7f4 !important;
+    }
+    @media(max-width:700px) {
+      #section-meds-fluids #tab-panel-infusion > .bg-slate-900\/90,
+      #section-meds-fluids #tab-panel-infusion > .flex-1.bg-slate-900\/90,
+      #section-meds-fluids #tab-panel-fluids > .grid.grid-cols-3,
+      #section-meds-fluids #tab-panel-fluids > div.bg-slate-900\/90 {
+        padding: 9px !important;
+        border-radius: 13px !important;
+      }
+      #section-meds-fluids #inf-rate,
+      #section-meds-fluids input[type=number],
+      #section-meds-fluids select { min-height: 34px !important; font-size: 14px !important; }
+    }
+    @media print { .med-bento-range { display:none !important; } }
+
+
+    /* Các thẻ chọn thuốc và dịch: giữ nguyên mã màu nhận diện, đồng bộ hình khối Bento. */
+    #section-meds-fluids #drug-grid > button,
+    #section-meds-fluids #fluid-in-buttons-grid > button,
+    #section-meds-fluids #fluid-out-grid > div {
+      border-radius: 13px !important;
+      border-width: 1px !important;
+      box-shadow: 0 2px 7px rgba(15,23,42,.045), inset 0 1px 0 rgba(255,255,255,.35);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    #section-meds-fluids #drug-grid > button:active,
+    #section-meds-fluids #fluid-in-buttons-grid > button:active {
+      transform: scale(.985);
+    }
+    #section-meds-fluids #fluid-out-grid > div {
+      padding: 10px !important;
+      background: var(--med-bento-bg) !important;
+      border-color: var(--med-bento-border) !important;
+    }
+    #section-meds-fluids #fluid-in-list > div,
+    #section-meds-fluids #infusion-list > div {
+      border-radius: 10px !important;
+      border-color: var(--med-bento-border) !important;
+    }
+    #section-meds-fluids #tab-panel-fluids .grid.grid-cols-3 > div {
+      min-width: 0;
+      padding: 5px 3px;
+    }
+
 </style>
 </head>
 <body class="min-h-dvh flex flex-col overflow-x-hidden">
@@ -10190,6 +10364,86 @@
 
     initializeSignaturePad();
     renderPrintedSignature();
+</script>
+<script>
+
+    // Thanh kéo số cho thuốc / TCI / dịch: đồng bộ hai chiều với ô nhập số.
+    // Chỉ gắn trong các phân hệ liên quan; không can thiệp sinh hiệu/máy thở.
+    (function initMedicationBentoControls() {
+      const roots = [
+        document.getElementById('section-meds-fluids'),
+        document.getElementById('dose-modal'),
+        document.getElementById('fluid-volume-modal'),
+        document.getElementById('add-drug-modal'),
+        document.getElementById('add-fluid-modal')
+      ].filter(Boolean);
+
+      const rangeConfig = input => {
+        const id = input.id || '';
+        if (/fluid|volume|blood|urine|fvol/i.test(id)) return {min:0,max:5000,step:10,accent:'#319bc4'};
+        if (/rate|tci|inf/i.test(id)) return {min:0,max:100,step:Number(input.step) || 0.1,accent:'#0d9488'};
+        if (/dose|bolus|reminder/i.test(id)) return {min:0,max:1000,step:Number(input.step) || 0.1,accent:'#d99a35'};
+        if (/kg/i.test(id)) return {min:0,max:100,step:Number(input.step) || 0.01,accent:'#8064c8'};
+        return {min:0,max:1000,step:Number(input.step) || 1,accent:'#0d9488'};
+      };
+
+      const enhance = root => {
+        root.querySelectorAll('input[type="number"]').forEach(input => {
+          if (input.dataset.medRangeReady === 'true') return;
+          // Các ô chưa gắn vào DOM hoàn chỉnh hoặc đang ẩn sẽ được xử lý ở lần observer tiếp theo.
+          if (!input.isConnected) return;
+          input.dataset.medRangeReady = 'true';
+
+          const cfg = rangeConfig(input);
+          const explicitMin = input.hasAttribute('min') ? Number(input.min) : cfg.min;
+          const explicitMax = input.hasAttribute('max') ? Number(input.max) : cfg.max;
+          const min = Number.isFinite(explicitMin) ? explicitMin : cfg.min;
+          const max = Number.isFinite(explicitMax) && explicitMax > min ? explicitMax : cfg.max;
+          const step = Number(input.step) > 0 ? Number(input.step) : cfg.step;
+
+          const range = document.createElement('input');
+          range.type = 'range';
+          range.className = 'med-bento-range';
+          range.min = String(min);
+          range.max = String(max);
+          range.step = String(step);
+          range.value = String(Math.min(max, Math.max(min, Number(input.value) || Number(input.placeholder) || min)));
+          range.style.setProperty('--med-range-accent', cfg.accent);
+          range.setAttribute('aria-label', 'Điều chỉnh ' + (input.getAttribute('aria-label') || input.id || 'giá trị'));
+          input.insertAdjacentElement('afterend', range);
+
+          const syncRange = () => {
+            if (input.value === '') return;
+            const n = Number(input.value);
+            if (Number.isFinite(n)) range.value = String(Math.min(max, Math.max(min, n)));
+          };
+          input.addEventListener('input', syncRange);
+          input.addEventListener('change', syncRange);
+          range.addEventListener('input', () => {
+            input.value = range.value;
+            input.dispatchEvent(new Event('input', {bubbles:true}));
+            input.dispatchEvent(new Event('change', {bubbles:true}));
+          });
+        });
+      };
+
+      roots.forEach(enhance);
+      const observer = new MutationObserver(records => {
+        records.forEach(record => {
+          record.addedNodes.forEach(node => {
+            if (!(node instanceof HTMLElement)) return;
+            roots.forEach(root => {
+              if (root === node || root.contains(node)) {
+                if (node.matches?.('input[type="number"]')) enhance(root);
+                else enhance(root);
+              }
+            });
+          });
+        });
+      });
+      roots.forEach(root => observer.observe(root, {childList:true,subtree:true}));
+    })();
+
 </script>
 </body>
 </html>
