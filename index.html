@@ -133,23 +133,7 @@
     .vital-field { min-width:0; overflow:hidden; position:relative; }
     .vital-field:has(.vital-quick-select[open]) { overflow:visible; z-index:40; }
     .vital-field input { min-width:0; max-width:100%; }
-    /* Vuốt lên để ẩn header; vuốt xuống từ mép trên để hiện lại. */
-    #app-workspace > header { transition: transform .22s ease; will-change:transform; }
-    #app-workspace > header.header-swipe-hidden { transform:translateY(-105%); pointer-events:none; }
-    #header-swipe-reveal {
-      position:fixed; top:7px; left:50%; transform:translateX(-50%);
-      z-index:120; display:none; align-items:center; justify-content:center;
-      width:34px; height:27px; padding:0; border:1px solid rgba(125,211,252,.55);
-      border-radius:10px; background:rgba(15,23,42,.94); color:#bae6fd;
-      box-shadow:0 5px 18px rgba(2,6,23,.28), inset 0 1px 0 rgba(255,255,255,.09);
-      font-size:15px; font-weight:700; line-height:1; cursor:pointer;
-      -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-    }
-    #header-swipe-reveal.visible { display:flex; }
-    #header-swipe-reveal:active { transform:translateX(-50%) scale(.94); }
-    body.light-mode #header-swipe-reveal { background:rgba(255,255,255,.96); color:#0369a1; border-color:#bae6fd; box-shadow:0 5px 18px rgba(15,23,42,.13); }
-    @media (prefers-reduced-motion:reduce) { #app-workspace > header { transition:none; } }
+
 
     /* Header luôn phủ lên nội dung cuộn và có nền đặc để che các phần tử phía dưới. */
     #app-workspace > header {
@@ -2773,42 +2757,42 @@
             </div>
             <p class="mt-2 text-[10px] text-slate-500">Bảng tính cần có 3 tab: ChanDoan, PhuongPhap, NhanVien. Ứng dụng chỉ đọc dữ liệu; việc đổi link chỉ lưu trên trình duyệt/máy này.</p>
           </details>
-          <p class="text-[10px] text-slate-500 mb-2">Danh bạ dùng chung ở chế độ chỉ đọc. Nhập Mã NV hoặc một phần họ tên để tìm và chọn nhân viên phù hợp.</p>
+          <p class="text-[10px] text-slate-500 mb-2">Danh bạ Google Sheets dùng chung. Nhập mã NV hoặc một phần họ tên để tìm nhân viên.</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             <div>
               <label class="block text-[10px] text-rose-300 font-semibold">PTV 1 (Chính)</label>
-              <input id="team-surg1-code" type="hidden" autocomplete="off" />
-              <input id="team-surg1" type="text" placeholder="BS. ..." oninput="applyStaffCode('surg1')" onkeydown="handleStaffSuggestionKey(event, 'surg1')" onblur="setTimeout(() => hideStaffSuggestions('surg1'), 180)" autocomplete="off"
+              <input id="team-surg1-code" type="hidden" value="" />
+              <input id="team-surg1" type="text" placeholder="BS. ..." oninput="applyStaffCode(\'surg1\')" onkeydown="handleStaffSuggestionKey(event, \'surg1\')" onblur="setTimeout(() => hideStaffSuggestions(\'surg1\'), 180)" autocomplete="off"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[10px] text-rose-300/80 font-semibold">PTV 2 (Phụ 1)</label>
-              <input id="team-surg2-code" type="hidden" autocomplete="off" />
-              <input id="team-surg2" type="text" placeholder="BS. ..." oninput="applyStaffCode('surg2')" onkeydown="handleStaffSuggestionKey(event, 'surg2')" onblur="setTimeout(() => hideStaffSuggestions('surg2'), 180)" autocomplete="off"
+              <input id="team-surg2-code" type="hidden" value="" />
+              <input id="team-surg2" type="text" placeholder="BS. ..." oninput="applyStaffCode(\'surg2\')" onkeydown="handleStaffSuggestionKey(event, \'surg2\')" onblur="setTimeout(() => hideStaffSuggestions(\'surg2\'), 180)" autocomplete="off"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[10px] text-rose-300/80 font-semibold">PTV 3 (Phụ 2)</label>
-              <input id="team-surg3-code" type="hidden" autocomplete="off" />
-              <input id="team-surg3" type="text" placeholder="BS. ..." oninput="applyStaffCode('surg3')" onkeydown="handleStaffSuggestionKey(event, 'surg3')" onblur="setTimeout(() => hideStaffSuggestions('surg3'), 180)" autocomplete="off"
+              <input id="team-surg3-code" type="hidden" value="" />
+              <input id="team-surg3" type="text" placeholder="BS. ..." oninput="applyStaffCode(\'surg3\')" onkeydown="handleStaffSuggestionKey(event, \'surg3\')" onblur="setTimeout(() => hideStaffSuggestions(\'surg3\'), 180)" autocomplete="off"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[10px] text-sky-300 font-semibold">BS Gây mê 1</label>
-              <input id="team-anes1-code" type="hidden" autocomplete="off" />
-              <input id="team-anes1" type="text" placeholder="BS. ..." oninput="applyStaffCode('anes1')" onkeydown="handleStaffSuggestionKey(event, 'anes1')" onblur="setTimeout(() => hideStaffSuggestions('anes1'), 180)" autocomplete="off"
+              <input id="team-anes1-code" type="hidden" value="" />
+              <input id="team-anes1" type="text" placeholder="BS. ..." oninput="applyStaffCode(\'anes1\')" onkeydown="handleStaffSuggestionKey(event, \'anes1\')" onblur="setTimeout(() => hideStaffSuggestions(\'anes1\'), 180)" autocomplete="off"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[10px] text-sky-300/80 font-semibold">BS Gây mê 2</label>
-              <input id="team-anes2-code" type="hidden" autocomplete="off" />
-              <input id="team-anes2" type="text" placeholder="BS. ..." oninput="applyStaffCode('anes2')" onkeydown="handleStaffSuggestionKey(event, 'anes2')" onblur="setTimeout(() => hideStaffSuggestions('anes2'), 180)" autocomplete="off"
+              <input id="team-anes2-code" type="hidden" value="" />
+              <input id="team-anes2" type="text" placeholder="BS. ..." oninput="applyStaffCode(\'anes2\')" onkeydown="handleStaffSuggestionKey(event, \'anes2\')" onblur="setTimeout(() => hideStaffSuggestions(\'anes2\'), 180)" autocomplete="off"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[10px] text-emerald-300 font-semibold">KTV Gây mê</label>
-              <input id="team-tech1-code" type="hidden" autocomplete="off" />
-              <input id="team-tech1" type="text" placeholder="KTV / ĐD. ..." oninput="applyStaffCode('tech1')" onkeydown="handleStaffSuggestionKey(event, 'tech1')" onblur="setTimeout(() => hideStaffSuggestions('tech1'), 180)" autocomplete="off"
+              <input id="team-tech1-code" type="hidden" value="" />
+              <input id="team-tech1" type="text" placeholder="KTV / ĐD. ..." oninput="applyStaffCode(\'tech1\')" onkeydown="handleStaffSuggestionKey(event, \'tech1\')" onblur="setTimeout(() => hideStaffSuggestions(\'tech1\'), 180)" autocomplete="off"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
             </div>
           </div>
@@ -5149,12 +5133,18 @@
       if (box) box.classList.add('hidden');
     }
 
+    function normalizeStaffSearch(value) {
+      return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLocaleLowerCase('vi').trim()
+        .replace(/\s+/g, ' ');
+    }
+
     function chooseStaffSuggestion(roleKey, code) {
       const codeEl = document.getElementById(`team-${roleKey}-code`);
       const nameEl = document.getElementById(`team-${roleKey}`);
-      const staff = getStaffDirectory()[code];
+      const staff = getStaffDirectory()[String(code || '').toUpperCase()];
       if (!codeEl || !nameEl || !staff) return;
-      codeEl.value = code;
+      codeEl.value = String(code).toUpperCase();
       nameEl.value = staff.name;
       hideStaffSuggestions(roleKey);
       updateTeamInfo();
@@ -5180,23 +5170,26 @@
       const codeEl = document.getElementById(`team-${roleKey}-code`);
       const nameEl = document.getElementById(`team-${roleKey}`);
       if (!codeEl || !nameEl) return;
-      const queryRaw = nameEl.value.trim();
-      const query = queryRaw.toLocaleUpperCase('vi');
-      const compactQuery = query.replace(/\s+/g, '');
+      const query = normalizeStaffSearch(nameEl.value);
       const directory = getStaffDirectory();
-      const entries = Object.entries(directory);
-      const exactCode = entries.find(([code]) => code.toLocaleUpperCase('vi') === query);
-      const exactName = entries.find(([, staff]) => (staff.name || '').toLocaleUpperCase('vi') === query);
-      const exact = exactCode || exactName;
-      if (exact) {
-        codeEl.value = exact[0];
-        nameEl.value = exact[1].name;
+      if (!query) {
+        codeEl.value = '';
         hideStaffSuggestions(roleKey);
         updateTeamInfo();
         return;
       }
-      // Khi người dùng sửa nội dung, chỉ giữ mã NV sau khi chọn lại gợi ý.
-      codeEl.value = '';
+      const entries = Object.entries(directory).map(([code, staff]) => {
+        const c = normalizeStaffSearch(code), n = normalizeStaffSearch(staff.name);
+        let score = 99;
+        if (c === query || n === query) score = 0;
+        else if (c.startsWith(query)) score = 1;
+        else if (n.startsWith(query)) score = 2;
+        else if (n.split(' ').some(part => part.startsWith(query))) score = 3;
+        else if (c.includes(query)) score = 4;
+        else if (n.includes(query)) score = 5;
+        return {code, staff, score, name:n};
+      }).filter(x => x.score < 99).sort((a,b) => a.score-b.score || a.name.localeCompare(b.name,'vi')).slice(0,12);
+
       const parent = nameEl.parentElement;
       parent.classList.add('relative');
       let box = document.getElementById(`team-${roleKey}-suggestions`);
@@ -5206,44 +5199,22 @@
         box.className = 'hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-52 overflow-y-auto rounded-lg border border-slate-600 bg-slate-900 shadow-2xl';
         nameEl.insertAdjacentElement('afterend', box);
       }
-      if (!query) { box.classList.add('hidden'); updateTeamInfo(); return; }
-      const matches = entries.map(([code, staff]) => {
-        const c = code.toLocaleUpperCase('vi');
-        const n = (staff.name || '').toLocaleUpperCase('vi');
-        const cn = c.replace(/\s+/g, '');
-        const nn = n.replace(/\s+/g, '');
-        let score = 99;
-        if (c === query) score = 0;
-        else if (n === query) score = 1;
-        else if (c.startsWith(query) || cn.startsWith(compactQuery)) score = 2;
-        else if (n.startsWith(query) || nn.startsWith(compactQuery)) score = 3;
-        else if (c.includes(query) || cn.includes(compactQuery)) score = 4;
-        else if (n.includes(query) || nn.includes(compactQuery)) score = 5;
-        else {
-          const words = n.split(/\s+/).filter(Boolean);
-          if (words.some(word => word.startsWith(query))) score = 6;
-        }
-        return { code, staff, score };
-      }).filter(item => item.score < 99)
-        .sort((a, b) => a.score - b.score || (a.staff.name || '').localeCompare(b.staff.name || '', 'vi'))
-        .slice(0, 12);
       box.replaceChildren();
-      matches.forEach(({code, staff}, index) => {
+      entries.forEach(({code,staff},index) => {
         const option = document.createElement('button');
-        option.type = 'button';
-        option.dataset.staffCode = code;
-        option.className = 'block w-full text-left px-2 py-2 text-[11px] text-white hover:bg-sky-700 border-b border-slate-800 last:border-0';
+        option.type = 'button'; option.dataset.staffCode = code;
+        option.className = 'block w-full text-left px-3 py-2 text-[11px] text-white hover:bg-sky-700 border-b border-slate-800 last:border-0';
         const detail = document.createElement('div');
         detail.className = 'font-semibold text-slate-100';
         detail.textContent = `${staff.name}${staff.role ? ' · ' + staff.role : ''}`;
         option.append(detail);
-        option.addEventListener('pointerdown', event => event.preventDefault());
-        option.addEventListener('click', () => chooseStaffSuggestion(roleKey, code));
-        if (index === 0) option.classList.add('bg-sky-700');
+        option.addEventListener('pointerdown',event=>event.preventDefault());
+        option.addEventListener('click',()=>chooseStaffSuggestion(roleKey,code));
+        if(index===0) option.classList.add('bg-sky-700');
         box.appendChild(option);
       });
-      if (matches.length) box.classList.remove('hidden');
-      else box.classList.add('hidden');
+      box.classList.toggle('hidden',!entries.length);
+      codeEl.value = '';
       updateTeamInfo();
     }
 
@@ -5517,82 +5488,7 @@
       const wStr = state.patient.weight ? `${state.patient.weight}kg` : '--kg';
       el.textContent = `${nameStr} • ${wStr}`;
     }
-
-    // Vuốt lên để ẩn thanh header, vuốt xuống từ mép trên để hiện lại.
-    (function installHeaderSwipeHide() {
-      const header = document.querySelector('#app-workspace > header');
-      if (!header || header.dataset.swipeHideInstalled) return;
-      header.dataset.swipeHideInstalled = '1';
-      const reveal = document.createElement('button');
-      reveal.type = 'button'; reveal.id = 'header-swipe-reveal';
-      reveal.className = 'no-print'; reveal.textContent = '⌄';
-      reveal.setAttribute('aria-label', 'Hiện thanh tiêu đề');
-      reveal.title = 'Chạm hoặc vuốt xuống để hiện thanh tiêu đề';
-      document.body.appendChild(reveal);
-      const show = () => { header.classList.remove('header-swipe-hidden'); reveal.classList.remove('visible'); };
-      const hide = () => {
-        if (document.querySelector('.fixed:not(.hidden)[role="dialog"], .modal:not(.hidden)')) return;
-        header.classList.add('header-swipe-hidden'); reveal.classList.add('visible');
-      };
-      reveal.addEventListener('click', show);
-      let startX=0, startY=0, tracking=false;
-      document.addEventListener('touchstart', e => {
-        if (!e.touches || e.touches.length !== 1) return;
-        startX=e.touches[0].clientX; startY=e.touches[0].clientY;
-        tracking = startY < 48 || header.contains(e.target);
-      }, {passive:true});
-      document.addEventListener('touchend', e => {
-        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
-        const dx=e.changedTouches[0].clientX-startX;
-        const dy=e.changedTouches[0].clientY-startY;
-        tracking=false;
-        if (Math.abs(dy) < 45 || Math.abs(dy) < Math.abs(dx)*1.25) return;
-        if (dy < 0 && header.contains(e.target)) hide();
-        else if (dy > 0 && startY < 48) show();
-      }, {passive:true});
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && header.classList.contains('header-swipe-hidden')) show();
-      });
-      // Chạm giữ vùng trống của header để ẩn/hiện độc lập với khóa chỉnh sửa.
-      // Không bắt sự kiện trên nút, liên kết hoặc trường nhập để không cản thao tác thông thường.
-      let holdTimer = null;
-      let holdStartX = 0, holdStartY = 0, holdTriggered = false;
-      const clearHeaderHold = () => {
-        if (holdTimer) clearTimeout(holdTimer);
-        holdTimer = null;
-      };
-      header.addEventListener('pointerdown', event => {
-        if (event.pointerType === 'mouse' || event.button !== 0) return;
-        if (event.target.closest('button, a, input, textarea, select, label, summary, [contenteditable="true"]')) return;
-        holdStartX = event.clientX;
-        holdStartY = event.clientY;
-        holdTriggered = false;
-        clearHeaderHold();
-        holdTimer = setTimeout(() => {
-          holdTriggered = true;
-          if (header.classList.contains('header-swipe-hidden')) show();
-          else hide();
-          if (navigator.vibrate) navigator.vibrate(25);
-        }, 600);
-      }, {passive:true});
-      header.addEventListener('pointermove', event => {
-        if (!holdTimer) return;
-        if (Math.hypot(event.clientX - holdStartX, event.clientY - holdStartY) > 12) clearHeaderHold();
-      }, {passive:true});
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(type =>
-        header.addEventListener(type, clearHeaderHold, {passive:true}));
-      header.addEventListener('contextmenu', event => {
-        if (event.pointerType !== 'mouse') event.preventDefault();
-      });
-
-      // Khi mở khu vực hành chính, tự hiện header để các trường không bị khuất.
-      const observer = new MutationObserver(() => {
-        if (document.body.classList.contains('admin-details-open')) show();
-      });
-      observer.observe(document.body, {attributes:true, attributeFilter:['class']});
-    })();
-
-    function toggleHeaderDetails() {
+function toggleHeaderDetails() {
       const body = document.getElementById('header-collapsible-body');
       const txt = document.getElementById('toggle-header-text');
       const btn = document.getElementById('toggle-header-btn');
