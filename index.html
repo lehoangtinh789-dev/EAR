@@ -12178,5 +12178,47 @@ body.light-mode #app-workspace button[onclick="openCustomEventModal()"]:hover {
 }
 </style>
 
+
+<style id="event-milestone-button-border-unified">
+/* Các nút mốc sự kiện: loại bỏ viền màu theo từng loại, chỉ dùng viền trắng và bóng đổ nhẹ. */
+#app-workspace #event-vent-card button[onclick^="stampEvent("],
+#app-workspace #event-vent-card button[onclick="openCustomEventModal()"] {
+  border: 1.5px solid #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(15,23,42,.09), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#app-workspace #event-vent-card button[onclick^="stampEvent("]:hover,
+#app-workspace #event-vent-card button[onclick="openCustomEventModal()"]:hover {
+  border-color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(15,23,42,.12), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+</style>
+
+
+
+<style id="event-timeline-pastel-white-border">
+/* Nhãn mốc thời gian sự kiện: pastel, viền trắng và bóng đổ nhẹ như nút mốc. */
+body.light-mode #app-workspace #events-list > span[role="button"] {
+  border:1.5px solid #ffffff !important;
+  border-color:#ffffff !important;
+  box-shadow:0 3px 8px rgba(15,23,42,.09), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  border-radius:12px !important;
+  transition:box-shadow .18s ease, transform .18s ease, filter .18s ease !important;
+}
+body.light-mode #app-workspace #events-list > span[role="button"][class*="bg-emerald-"] { background:linear-gradient(115deg,#d9fbe9,#effdf5) !important; color:#065f46 !important; }
+body.light-mode #app-workspace #events-list > span[role="button"][class*="bg-sky-"] { background:linear-gradient(115deg,#dff3ff,#f0f9ff) !important; color:#075985 !important; }
+body.light-mode #app-workspace #events-list > span[role="button"][class*="bg-rose-"] { background:linear-gradient(115deg,#ffe3e8,#fff1f2) !important; color:#9f1239 !important; }
+body.light-mode #app-workspace #events-list > span[role="button"][class*="bg-amber-"] { background:linear-gradient(115deg,#fff7d6,#fffbea) !important; color:#854d0e !important; }
+body.light-mode #app-workspace #events-list > span[role="button"][class*="bg-purple-"] { background:linear-gradient(115deg,#f1e8ff,#faf5ff) !important; color:#6b21a8 !important; }
+body.light-mode #app-workspace #events-list > span[role="button"][class*="bg-slate-"] { background:linear-gradient(115deg,#e8edf3,#f8fafc) !important; color:#334155 !important; }
+body.light-mode #app-workspace #events-list > span[role="button"]:hover {
+  border-color:#ffffff !important;
+  box-shadow:0 4px 10px rgba(15,23,42,.12), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  filter:brightness(1.025) !important;
+}
+body.light-mode #app-workspace #events-list > span[role="button"] button { color:inherit !important; }
+@media print { body.light-mode #app-workspace #events-list > span[role="button"] { box-shadow:none !important; } }
+</style>
+
 </body>
 </html>
