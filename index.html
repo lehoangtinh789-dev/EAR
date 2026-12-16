@@ -8777,12 +8777,30 @@ function toggleHeaderDetails() {
       });
 
       const rows = [...groups.values()].map(group => {
-        const markers = group.bolus.map(log => {
+        // Gộp các liều của cùng một thuốc, cùng đơn vị tại đúng một timestamp
+        // thành một marker tổng; không thay đổi hay xóa các bản ghi gốc.
+        const bolusAtSameTime = new Map();
+        group.bolus.forEach(log => {
           const t = getMedicationRecordTimestamp(log,'time','date');
-          const x = pct(t);
-          const amount = `${escapeHtmlAttr(String(log.amount ?? ''))} ${escapeHtmlAttr(String(log.unit || ''))}`.trim();
-          return `<div class="med-timeline-bolus" style="left:${x}%;--med-color:${group.color}" title="${escapeHtmlAttr(group.name)} · ${amount} · ${fmtTime(t)}">
-            <span class="med-timeline-bolus-dot"></span><span class="med-timeline-bolus-label">${amount}<span class="med-timeline-bolus-time">${fmtTime(t)}</span></span>
+          const unit = String(log.unit || '').trim();
+          const key = `${t}|${unit.toLowerCase()}`;
+          if (!bolusAtSameTime.has(key)) {
+            bolusAtSameTime.set(key, { time: t, unit, total: 0, count: 0, raw: [] });
+          }
+          const item = bolusAtSameTime.get(key);
+          const amount = Number(log.amount);
+          if (Number.isFinite(amount)) item.total += amount;
+          item.count += 1;
+          item.raw.push(log.amount);
+        });
+        const markers = [...bolusAtSameTime.values()].map(item => {
+          const x = pct(item.time);
+          const totalDose = Math.round((item.total + Number.EPSILON) * 100) / 100;
+          const displayTotal = item.count > 1 ? String(totalDose) : String(item.raw[0] ?? '');
+          const amount = `${escapeHtmlAttr(displayTotal)} ${escapeHtmlAttr(item.unit)}`.trim();
+          const detail = item.count > 1 ? ` · Tổng ${amount} (${item.count} liều)` : amount;
+          return `<div class="med-timeline-bolus" style="left:${x}%;--med-color:${group.color}" title="${escapeHtmlAttr(group.name)}${detail} · ${fmtTime(item.time)}">
+            <span class="med-timeline-bolus-dot"></span><span class="med-timeline-bolus-label">${amount}<span class="med-timeline-bolus-time">${fmtTime(item.time)}</span></span>
           </div>`;
         }).join('');
         const bars = group.infusions.map(inf => {
