@@ -2427,6 +2427,299 @@
       }
     }
 
+
+    /* =========================================================
+       COLOR-CODED LABEL CARDS — thuốc mê, dịch truyền và sự kiện
+       Giữ màu nhận diện ở cả hai theme; nền luôn có sắc màu nhẹ,
+       viền rõ và bóng mềm theo mẫu thẻ tham chiếu.
+       ========================================================= */
+    #drug-grid > div > button.w-full,
+    #fluid-in-buttons-grid > div > button.w-full,
+    #events-list > span,
+    #app-workspace button[onclick^="stampEvent("],
+    #app-workspace button[onclick="openCustomEventModal()"] {
+      border-width:1.5px !important;
+      border-radius:18px !important;
+      box-shadow:0 5px 14px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.12) !important;
+      transition:background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    #drug-grid > div > button.w-full[class*="bg-yellow-"] { background:rgba(250,204,21,.15) !important; border-color:rgba(250,204,21,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-sky-"] { background:rgba(56,189,248,.15) !important; border-color:rgba(56,189,248,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-rose-"] { background:rgba(244,63,94,.15) !important; border-color:rgba(244,63,94,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-purple-"] { background:rgba(192,132,252,.15) !important; border-color:rgba(192,132,252,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-emerald-"] { background:rgba(52,211,153,.15) !important; border-color:rgba(52,211,153,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-orange-"] { background:rgba(251,146,60,.15) !important; border-color:rgba(251,146,60,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-teal-"] { background:rgba(45,212,191,.15) !important; border-color:rgba(45,212,191,.72) !important; }
+    #drug-grid > div > button.w-full[class*="bg-slate-"] { background:rgba(148,163,184,.13) !important; border-color:rgba(148,163,184,.62) !important; }
+
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-sky-"] { background:rgba(56,189,248,.14) !important; border-color:rgba(56,189,248,.7) !important; }
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-amber-"] { background:rgba(251,191,36,.14) !important; border-color:rgba(251,191,36,.7) !important; }
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-rose-"] { background:rgba(244,63,94,.14) !important; border-color:rgba(244,63,94,.7) !important; }
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-yellow-"] { background:rgba(250,204,21,.14) !important; border-color:rgba(250,204,21,.7) !important; }
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-emerald-"] { background:rgba(52,211,153,.14) !important; border-color:rgba(52,211,153,.7) !important; }
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-purple-"] { background:rgba(192,132,252,.14) !important; border-color:rgba(192,132,252,.7) !important; }
+    #fluid-in-buttons-grid > div > button.w-full[class*="bg-slate-"] { background:rgba(148,163,184,.13) !important; border-color:rgba(148,163,184,.62) !important; }
+
+    #events-list > span[class*="bg-emerald-"],
+    #app-workspace button[onclick^="stampEvent("][class*="bg-emerald-"] { background:rgba(16,185,129,.14) !important; border-color:rgba(16,185,129,.7) !important; }
+    #events-list > span[class*="bg-sky-"],
+    #app-workspace button[onclick^="stampEvent("][class*="bg-sky-"] { background:rgba(56,189,248,.14) !important; border-color:rgba(56,189,248,.7) !important; }
+    #events-list > span[class*="bg-rose-"],
+    #app-workspace button[onclick^="stampEvent("][class*="bg-rose-"] { background:rgba(244,63,94,.14) !important; border-color:rgba(244,63,94,.7) !important; }
+    #events-list > span[class*="bg-amber-"],
+    #app-workspace button[onclick^="stampEvent("][class*="bg-amber-"] { background:rgba(251,191,36,.14) !important; border-color:rgba(251,191,36,.7) !important; }
+    #events-list > span[class*="bg-purple-"],
+    #app-workspace button[onclick^="stampEvent("][class*="bg-purple-"] { background:rgba(192,132,252,.14) !important; border-color:rgba(192,132,252,.7) !important; }
+    #events-list > span[class*="bg-slate-"],
+    #app-workspace button[onclick^="stampEvent("][class*="bg-slate-"] { background:rgba(148,163,184,.13) !important; border-color:rgba(148,163,184,.62) !important; }
+
+    /* Nền sáng: pastel có sắc độ rõ ràng, không còn thẻ trắng. */
+    body.light-mode #drug-grid > div > button.w-full,
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full,
+    body.light-mode #events-list > span,
+    body.light-mode #app-workspace button[onclick^="stampEvent("],
+    body.light-mode #app-workspace button[onclick="openCustomEventModal()"] {
+      box-shadow:0 5px 13px rgba(15,23,42,.09), inset 0 1px 0 rgba(255,255,255,.9) !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-yellow-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-yellow-"],
+    body.light-mode #events-list > span[class*="bg-amber-"],
+    body.light-mode #app-workspace button[onclick^="stampEvent("][class*="bg-amber-"] {
+      background:linear-gradient(115deg,#fff7d6,#fffbea) !important; color:#854d0e !important; border-color:#eab308 !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-sky-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-sky-"],
+    body.light-mode #events-list > span[class*="bg-sky-"],
+    body.light-mode #app-workspace button[onclick^="stampEvent("][class*="bg-sky-"] {
+      background:linear-gradient(115deg,#dff3ff,#f0f9ff) !important; color:#075985 !important; border-color:#38bdf8 !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-rose-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-rose-"],
+    body.light-mode #events-list > span[class*="bg-rose-"],
+    body.light-mode #app-workspace button[onclick^="stampEvent("][class*="bg-rose-"] {
+      background:linear-gradient(115deg,#ffe3e8,#fff1f2) !important; color:#9f1239 !important; border-color:#f43f5e !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-purple-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-purple-"],
+    body.light-mode #events-list > span[class*="bg-purple-"],
+    body.light-mode #app-workspace button[onclick^="stampEvent("][class*="bg-purple-"] {
+      background:linear-gradient(115deg,#f1e8ff,#faf5ff) !important; color:#6b21a8 !important; border-color:#a855f7 !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-emerald-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-emerald-"],
+    body.light-mode #events-list > span[class*="bg-emerald-"],
+    body.light-mode #app-workspace button[onclick^="stampEvent("][class*="bg-emerald-"] {
+      background:linear-gradient(115deg,#d9fbe9,#effdf5) !important; color:#065f46 !important; border-color:#10b981 !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-orange-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-orange-"] {
+      background:linear-gradient(115deg,#ffeadb,#fff7ed) !important; color:#9a3412 !important; border-color:#f97316 !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-teal-"] {
+      background:linear-gradient(115deg,#d8faf5,#f0fdfa) !important; color:#115e59 !important; border-color:#14b8a6 !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-slate-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-slate-"],
+    body.light-mode #events-list > span[class*="bg-slate-"],
+    body.light-mode #app-workspace button[onclick^="stampEvent("][class*="bg-slate-"] {
+      background:linear-gradient(115deg,#e8edf3,#f8fafc) !important; color:#334155 !important; border-color:#94a3b8 !important;
+    }
+    body.light-mode #events-list > span button { color:inherit !important; }
+    #drug-grid > div > button.w-full:hover,
+    #fluid-in-buttons-grid > div > button.w-full:hover,
+    #events-list > span:hover,
+    #app-workspace button[onclick^="stampEvent("]:hover { filter:brightness(1.045); }
+    @media print {
+      #drug-grid > div > button.w-full,
+      #fluid-in-buttons-grid > div > button.w-full,
+      #events-list > span,
+      #app-workspace button[onclick^="stampEvent("] { box-shadow:none !important; }
+    }
+
+
+    /* Ưu tiên cao hơn quy tắc theme cũ của danh sách sự kiện. */
+    body.light-mode #app-workspace #events-list > span[class*="bg-emerald-"] { background:linear-gradient(115deg,#d9fbe9,#effdf5) !important; color:#065f46 !important; border-color:#10b981 !important; }
+    body.light-mode #app-workspace #events-list > span[class*="bg-sky-"] { background:linear-gradient(115deg,#dff3ff,#f0f9ff) !important; color:#075985 !important; border-color:#38bdf8 !important; }
+    body.light-mode #app-workspace #events-list > span[class*="bg-rose-"] { background:linear-gradient(115deg,#ffe3e8,#fff1f2) !important; color:#9f1239 !important; border-color:#f43f5e !important; }
+    body.light-mode #app-workspace #events-list > span[class*="bg-amber-"] { background:linear-gradient(115deg,#fff7d6,#fffbea) !important; color:#854d0e !important; border-color:#eab308 !important; }
+    body.light-mode #app-workspace #events-list > span[class*="bg-purple-"] { background:linear-gradient(115deg,#f1e8ff,#faf5ff) !important; color:#6b21a8 !important; border-color:#a855f7 !important; }
+    body.light-mode #app-workspace #events-list > span[class*="bg-slate-"] { background:linear-gradient(115deg,#e8edf3,#f8fafc) !important; color:#334155 !important; border-color:#94a3b8 !important; }
+
+  
+
+    /* =========================================================
+       PASTEL ACTION UI — nút chức năng, hộp thoại và nút xác nhận
+       Đồng bộ màu theo nhóm chức năng; giữ nguyên kích thước/bố cục.
+       ========================================================= */
+    #app-workspace button,
+    #clinical-drawer button,
+    #chart-quick-actions button,
+    #print-preview-toolbar button,
+    [id$="-modal"] button {
+      transition:background .16s ease, color .16s ease, border-color .16s ease,
+                 box-shadow .16s ease, filter .16s ease, transform .12s ease;
+    }
+
+    /* Nút chức năng: pastel có sắc độ nhẹ trong nền tối. */
+    #app-workspace button[class*="bg-sky-"], #app-workspace button[class*="bg-blue-"], #app-workspace button[class*="bg-indigo-"],
+    #clinical-drawer button[class*="bg-sky-"], #clinical-drawer button[class*="bg-blue-"], #clinical-drawer button[class*="bg-indigo-"],
+    [id$="-modal"] button[class*="bg-sky-"], [id$="-modal"] button[class*="bg-blue-"], [id$="-modal"] button[class*="bg-indigo-"] {
+      background:rgba(56,189,248,.18) !important; border-color:rgba(125,211,252,.48) !important; color:#bae6fd !important;
+    }
+    #app-workspace button[class*="bg-emerald-"], #app-workspace button[class*="bg-green-"], #app-workspace button[class*="bg-teal-"],
+    #clinical-drawer button[class*="bg-emerald-"], #clinical-drawer button[class*="bg-green-"], #clinical-drawer button[class*="bg-teal-"],
+    [id$="-modal"] button[class*="bg-emerald-"], [id$="-modal"] button[class*="bg-green-"], [id$="-modal"] button[class*="bg-teal-"] {
+      background:rgba(16,185,129,.18) !important; border-color:rgba(110,231,183,.48) !important; color:#a7f3d0 !important;
+    }
+    #app-workspace button[class*="bg-amber-"], #app-workspace button[class*="bg-yellow-"],
+    #clinical-drawer button[class*="bg-amber-"], #clinical-drawer button[class*="bg-yellow-"],
+    [id$="-modal"] button[class*="bg-amber-"], [id$="-modal"] button[class*="bg-yellow-"] {
+      background:rgba(245,158,11,.18) !important; border-color:rgba(252,211,77,.5) !important; color:#fde68a !important;
+    }
+    #app-workspace button[class*="bg-rose-"], #app-workspace button[class*="bg-red-"],
+    #clinical-drawer button[class*="bg-rose-"], #clinical-drawer button[class*="bg-red-"],
+    [id$="-modal"] button[class*="bg-rose-"], [id$="-modal"] button[class*="bg-red-"] {
+      background:rgba(225,29,72,.18) !important; border-color:rgba(253,164,175,.5) !important; color:#fecdd3 !important;
+    }
+    #app-workspace button[class*="bg-purple-"], #app-workspace button[class*="bg-violet-"], #app-workspace button[class*="bg-fuchsia-"],
+    #clinical-drawer button[class*="bg-purple-"], #clinical-drawer button[class*="bg-violet-"], #clinical-drawer button[class*="bg-fuchsia-"],
+    [id$="-modal"] button[class*="bg-purple-"], [id$="-modal"] button[class*="bg-violet-"], [id$="-modal"] button[class*="bg-fuchsia-"] {
+      background:rgba(139,92,246,.19) !important; border-color:rgba(196,181,253,.5) !important; color:#ddd6fe !important;
+    }
+    #app-workspace button[class*="bg-orange-"], #clinical-drawer button[class*="bg-orange-"], [id$="-modal"] button[class*="bg-orange-"] {
+      background:rgba(249,115,22,.18) !important; border-color:rgba(253,186,116,.5) !important; color:#fed7aa !important;
+    }
+    #app-workspace button[class*="bg-slate-"], #clinical-drawer button[class*="bg-slate-"], [id$="-modal"] button[class*="bg-slate-"] {
+      background:rgba(100,116,139,.2) !important; border-color:rgba(203,213,225,.28) !important; color:#e2e8f0 !important;
+    }
+    #app-workspace button[class*="bg-"]:hover, #clinical-drawer button[class*="bg-"]:hover,
+    #chart-quick-actions button:hover, [id$="-modal"] button[class*="bg-"]:hover {
+      filter:brightness(1.12); box-shadow:0 3px 10px rgba(0,0,0,.14) !important;
+    }
+    #app-workspace button[class*="bg-"]:active, #clinical-drawer button[class*="bg-"]:active,
+    [id$="-modal"] button[class*="bg-"]:active { transform:translateY(1px); }
+
+    /* Hộp thoại: bề mặt trung tính dịu, viền sáng nhẹ; không đổi cấu trúc. */
+    [id$="-modal"] > div:not(.absolute),
+    #universal-input-modal .universal-panel,
+    #chart-quick-actions > div {
+      background:linear-gradient(145deg,#172337 0%,#111827 100%) !important;
+      border-color:rgba(148,163,184,.42) !important;
+      box-shadow:0 18px 48px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.035) !important;
+    }
+    [id$="-modal"] h2, [id$="-modal"] h3,
+    #universal-input-modal .universal-panel h2,
+    #chart-quick-actions h3 { color:#f1f5f9 !important; }
+
+    /* Nền sáng: màu nút chuyển thành pastel, chữ đậm dễ đọc. */
+    body.light-mode #app-workspace button[class*="bg-sky-"], body.light-mode #app-workspace button[class*="bg-blue-"], body.light-mode #app-workspace button[class*="bg-indigo-"],
+    body.light-mode #clinical-drawer button[class*="bg-sky-"], body.light-mode #clinical-drawer button[class*="bg-blue-"], body.light-mode #clinical-drawer button[class*="bg-indigo-"],
+    body.light-mode [id$="-modal"] button[class*="bg-sky-"], body.light-mode [id$="-modal"] button[class*="bg-blue-"], body.light-mode [id$="-modal"] button[class*="bg-indigo-"] {
+      background:linear-gradient(135deg,#dff3ff,#eff8ff) !important; border-color:#fff !important; color:#075985 !important;
+    }
+    body.light-mode #app-workspace button[class*="bg-emerald-"], body.light-mode #app-workspace button[class*="bg-green-"], body.light-mode #app-workspace button[class*="bg-teal-"],
+    body.light-mode #clinical-drawer button[class*="bg-emerald-"], body.light-mode #clinical-drawer button[class*="bg-green-"], body.light-mode #clinical-drawer button[class*="bg-teal-"],
+    body.light-mode [id$="-modal"] button[class*="bg-emerald-"], body.light-mode [id$="-modal"] button[class*="bg-green-"], body.light-mode [id$="-modal"] button[class*="bg-teal-"] {
+      background:linear-gradient(135deg,#dcfce9,#effdf5) !important; border-color:#fff !important; color:#065f46 !important;
+    }
+    body.light-mode #app-workspace button[class*="bg-amber-"], body.light-mode #app-workspace button[class*="bg-yellow-"],
+    body.light-mode #clinical-drawer button[class*="bg-amber-"], body.light-mode #clinical-drawer button[class*="bg-yellow-"],
+    body.light-mode [id$="-modal"] button[class*="bg-amber-"], body.light-mode [id$="-modal"] button[class*="bg-yellow-"] {
+      background:linear-gradient(135deg,#fff2c6,#fff9e8) !important; border-color:#fff !important; color:#854d0e !important;
+    }
+    body.light-mode #app-workspace button[class*="bg-rose-"], body.light-mode #app-workspace button[class*="bg-red-"],
+    body.light-mode #clinical-drawer button[class*="bg-rose-"], body.light-mode #clinical-drawer button[class*="bg-red-"],
+    body.light-mode [id$="-modal"] button[class*="bg-rose-"], body.light-mode [id$="-modal"] button[class*="bg-red-"] {
+      background:linear-gradient(135deg,#ffe1e8,#fff1f3) !important; border-color:#fff !important; color:#9f1239 !important;
+    }
+    body.light-mode #app-workspace button[class*="bg-purple-"], body.light-mode #app-workspace button[class*="bg-violet-"], body.light-mode #app-workspace button[class*="bg-fuchsia-"],
+    body.light-mode #clinical-drawer button[class*="bg-purple-"], body.light-mode #clinical-drawer button[class*="bg-violet-"], body.light-mode #clinical-drawer button[class*="bg-fuchsia-"],
+    body.light-mode [id$="-modal"] button[class*="bg-purple-"], body.light-mode [id$="-modal"] button[class*="bg-violet-"], body.light-mode [id$="-modal"] button[class*="bg-fuchsia-"] {
+      background:linear-gradient(135deg,#eee5ff,#f8f3ff) !important; border-color:#fff !important; color:#6b21a8 !important;
+    }
+    body.light-mode #app-workspace button[class*="bg-orange-"], body.light-mode #clinical-drawer button[class*="bg-orange-"], body.light-mode [id$="-modal"] button[class*="bg-orange-"] {
+      background:linear-gradient(135deg,#ffeadb,#fff5ec) !important; border-color:#fff !important; color:#9a3412 !important;
+    }
+    body.light-mode #app-workspace button[class*="bg-slate-"], body.light-mode #clinical-drawer button[class*="bg-slate-"], body.light-mode [id$="-modal"] button[class*="bg-slate-"] {
+      background:linear-gradient(135deg,#e8edf3,#f8fafc) !important; border-color:#fff !important; color:#334155 !important;
+    }
+
+    /* Các hộp thoại ở nền sáng dùng bề mặt trắng pha pastel rất nhẹ. */
+    body.light-mode [id$="-modal"] > div:not(.absolute),
+    body.light-mode #universal-input-modal .universal-panel,
+    body.light-mode #chart-quick-actions > div {
+      background:linear-gradient(145deg,#ffffff 0%,#f4f8fc 100%) !important;
+      border-color:#ffffff !important;
+      box-shadow:0 16px 42px rgba(15,23,42,.16), inset 0 1px 0 #fff !important;
+      color:#1e293b !important;
+    }
+    body.light-mode [id$="-modal"] h2, body.light-mode [id$="-modal"] h3,
+    body.light-mode #universal-input-modal .universal-panel h2,
+    body.light-mode #chart-quick-actions h3 { color:#172554 !important; }
+    body.light-mode [id$="-modal"] p, body.light-mode [id$="-modal"] label,
+    body.light-mode [id$="-modal"] span { text-shadow:none; }
+    body.light-mode #universal-input-modal #universal-modal-submit,
+    body.light-mode #universal-input-modal button[onclick="submitUniversalModal()"] {
+      background:linear-gradient(135deg,#dff3ff,#eaf7ff) !important; color:#075985 !important; border:1px solid #fff !important;
+      box-shadow:0 3px 9px rgba(2,132,199,.12) !important;
+    }
+
+    /* Nhãn thuốc/dịch/sự kiện: bỏ viền màu; theme sáng dùng viền trắng. */
+    #drug-grid > div > button.w-full,
+    #fluid-in-buttons-grid > div > button.w-full,
+    #events-list > span,
+    #app-workspace button[onclick^="stampEvent("],
+    #app-workspace button[onclick="openCustomEventModal()"] {
+      border-color:rgba(255,255,255,.58) !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full,
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full,
+    body.light-mode #events-list > span,
+    body.light-mode #app-workspace button[onclick^="stampEvent("],
+    body.light-mode #app-workspace button[onclick="openCustomEventModal()"] {
+      border-color:#ffffff !important; border-width:1.5px !important;
+    }
+
+    /* FINAL OVERRIDE — nhãn thuốc, dịch và bolus ở nền sáng:
+       viền trắng đồng nhất như mẫu; chữ đậm/tối hơn để tăng tương phản. */
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-"],
+    body.light-mode #bolus-summary-list .bolus-summary-card,
+    body.light-mode #bolus-summary-list .bolus-time-item {
+      border:1.5px solid #ffffff !important;
+      box-shadow:0 5px 13px rgba(15,23,42,.09), inset 0 1px 0 rgba(255,255,255,.92) !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-"] {
+      color:#1e293b !important;
+    }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-yellow-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-yellow-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-amber-"] { color:#713f12 !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-sky-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-sky-"] { color:#0c4a6e !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-rose-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-rose-"] { color:#881337 !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-purple-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-purple-"] { color:#581c87 !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-emerald-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-emerald-"] { color:#064e3b !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-orange-"] { color:#7c2d12 !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-teal-"] { color:#134e4a !important; }
+    body.light-mode #drug-grid > div > button.w-full[class*="bg-slate-"],
+    body.light-mode #fluid-in-buttons-grid > div > button.w-full[class*="bg-slate-"] { color:#1e293b !important; }
+
+    /* Các nhãn bolus: viền trắng, chữ liều tối; nút thao tác vẫn phân biệt màu. */
+    body.light-mode #bolus-summary-list .bolus-time-item {
+      background:linear-gradient(115deg,#f1f7fc,#ffffff) !important;
+      color:#1e293b !important;
+    }
+    body.light-mode #bolus-summary-list .bolus-time-dose { color:#0f172a !important; font-weight:800 !important; }
+    body.light-mode #bolus-summary-list .bolus-time-clock { color:#075985 !important; }
+    body.light-mode #bolus-summary-list .bolus-time-actions button:nth-child(1) { color:#065f46 !important; }
+    body.light-mode #bolus-summary-list .bolus-time-actions button:nth-child(2) { color:#92400e !important; }
+    body.light-mode #bolus-summary-list .bolus-time-actions button:nth-child(3) { color:#9f1239 !important; }
+
 </style>
 </head>
 <body class="min-h-dvh flex flex-col overflow-x-hidden">
