@@ -140,7 +140,39 @@
       position:sticky; top:0; z-index:80 !important;
       background-color:#111827 !important; isolation:isolate;
     }
-    body.light-mode #app-workspace > header { background-color:#ffffff !important; }
+    /* Header: Soft Pastel Gradient Tint chỉ áp dụng ở chế độ sáng. */
+    body.light-mode #app-workspace > header {
+      background:linear-gradient(112deg,#dff2ff 0%,#eaf5ff 48%,#fff2c9 100%) !important;
+      background-color:#eaf5ff !important;
+      color:#334155 !important;
+      border-bottom-color:#d8e5ec !important;
+      box-shadow:0 4px 16px rgba(71,95,115,.12) !important;
+    }
+    body.light-mode #app-workspace > header h1,
+    body.light-mode #app-workspace > header p,
+    body.light-mode #app-workspace > header label,
+    body.light-mode #app-workspace > header .text-white,
+    body.light-mode #app-workspace > header .text-slate-50,
+    body.light-mode #app-workspace > header .text-slate-100,
+    body.light-mode #app-workspace > header .text-slate-200 { color:#334155 !important; }
+
+    /* Dose calculator bar: đảo chiều gradient, chỉ áp dụng ở chế độ sáng. */
+    body.light-mode #dose-calculator-bar {
+      background:linear-gradient(112deg,#fff3d2 0%,#eff7ff 52%,#e3f3ff 100%) !important;
+      background-color:#eff7ff !important;
+      border:1px solid #d6e5ee !important;
+      color:#334155 !important;
+      box-shadow:0 3px 12px rgba(71,95,115,.10) !important;
+    }
+    body.light-mode #dose-calculator-bar .text-slate-400,
+    body.light-mode #dose-calculator-bar .text-slate-300 { color:#64748b !important; }
+    body.light-mode #dose-calculator-bar #calc-ibw { color:#25618a !important; }
+    body.light-mode #dose-calculator-bar .text-yellow-300 { color:#9a6700 !important; }
+    body.light-mode #dose-calculator-bar .text-sky-300 { color:#176b9a !important; }
+    body.light-mode #dose-calculator-bar .text-rose-300 { color:#b45365 !important; }
+    body.light-mode #dose-calculator-bar .text-teal-300 { color:#147d78 !important; }
+    body.light-mode #dose-calculator-bar #duration-anes { color:#16734b !important; }
+    body.light-mode #dose-calculator-bar #duration-surg { color:#986515 !important; }
 
     /* Mở hành chính dạng lớp phủ: che phần giao diện bên dưới, gồm cả vùng nút/mũi tên nổi.
        Áp dụng đồng nhất cho iPhone và iPad; nội dung dài có thể cuộn bên trong. */
