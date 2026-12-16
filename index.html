@@ -2720,7 +2720,116 @@
     body.light-mode #bolus-summary-list .bolus-time-actions button:nth-child(2) { color:#92400e !important; }
     body.light-mode #bolus-summary-list .bolus-time-actions button:nth-child(3) { color:#9f1239 !important; }
 
+
+
+    /* Ô nhập liệu pastel ở nền sáng: Hành chính, máy gây mê/máy thở,
+       Đường truyền & lưu ý khác. Giữ viền trắng như các nhãn thuốc/dịch/Bolus. */
+    body.light-mode #header-collapsible-body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    body.light-mode #header-collapsible-body select,
+    body.light-mode #vent-machine,
+    body.light-mode #vent-machine-other,
+    body.light-mode #vent-mode-select,
+    body.light-mode #vent-vt,
+    body.light-mode #vent-rr,
+    body.light-mode #vent-pi,
+    body.light-mode #vent-peep,
+    body.light-mode #vent-fio2,
+    body.light-mode #airway-notes-dropdown input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+      background:linear-gradient(115deg,#eaf5ff,#f5faff) !important;
+      color:#102a43 !important;
+      border:2px solid #ffffff !important;
+      box-shadow:0 3px 9px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.95) !important;
+      font-weight:600 !important;
+      color-scheme:light;
+    }
+    body.light-mode #header-collapsible-body input::placeholder,
+    body.light-mode #vent-machine-other::placeholder,
+    body.light-mode #airway-notes-dropdown input::placeholder {
+      color:#52677d !important;
+      opacity:1 !important;
+    }
+    body.light-mode #header-collapsible-body input:focus,
+    body.light-mode #header-collapsible-body select:focus,
+    body.light-mode #vent-machine:focus,
+    body.light-mode #vent-machine-other:focus,
+    body.light-mode #vent-mode-select:focus,
+    body.light-mode #vent-vt:focus,
+    body.light-mode #vent-rr:focus,
+    body.light-mode #vent-pi:focus,
+    body.light-mode #vent-peep:focus,
+    body.light-mode #vent-fio2:focus,
+    body.light-mode #airway-notes-dropdown input:focus {
+      outline:none !important;
+      border-color:#ffffff !important;
+      box-shadow:0 0 0 2px rgba(59,130,246,.28), 0 4px 10px rgba(15,23,42,.10) !important;
+    }
+    /* Giữ sắc thái riêng cho các trường có màu nhận diện. */
+    body.light-mode #header-collapsible-body #pt-weight {
+      background:linear-gradient(115deg,#fff4cf,#fffbea) !important;
+      color:#713f12 !important;
+    }
+    body.light-mode #header-collapsible-body #pt-asa {
+      background:linear-gradient(115deg,#dcfce9,#f0fdf4) !important;
+      color:#14532d !important;
+    }
+    body.light-mode #header-collapsible-body #pt-mallampati {
+      background:linear-gradient(115deg,#f0e7ff,#faf5ff) !important;
+      color:#581c87 !important;
+    }
+    body.light-mode #header-collapsible-body #pt-blood-group {
+      background:linear-gradient(115deg,#ffe4ec,#fff1f5) !important;
+      color:#881337 !important;
+    }
+    body.light-mode #vent-machine,
+    body.light-mode #vent-machine-other,
+    body.light-mode #vent-mode-select,
+    body.light-mode #vent-vt,
+    body.light-mode #vent-rr,
+    body.light-mode #vent-pi,
+    body.light-mode #vent-peep,
+    body.light-mode #vent-fio2 {
+      background:linear-gradient(115deg,#dff8f5,#f0fdfa) !important;
+      color:#134e4a !important;
+    }
+    body.light-mode #airway-notes-dropdown input:not([type="checkbox"]) {
+      background:linear-gradient(115deg,#e5f3ff,#f2f9ff) !important;
+      color:#123451 !important;
+    }
+    body.light-mode #header-collapsible-body label,
+    body.light-mode #vent-machine + label,
+    body.light-mode #airway-notes-dropdown summary {
+      text-shadow:none !important;
+    }
+
 </style>
+
+<style id="pastel-clinical-notes-fields">
+/* Ô ghi chú lâm sàng liên quan GMHS: đồng bộ với ô nhập pastel ở nền sáng.
+   Chỉ áp dụng cho hai trường được yêu cầu; chế độ tối và xử lý nhập liệu giữ nguyên. */
+body.light-mode #clinical-findings,
+body.light-mode #clinical-history {
+  background:linear-gradient(115deg,#eaf5ff,#f5faff) !important;
+  color:#102a43 !important;
+  -webkit-text-fill-color:#102a43 !important;
+  border:2px solid #ffffff !important;
+  box-shadow:0 3px 9px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  font-weight:600 !important;
+  color-scheme:light;
+}
+body.light-mode #clinical-findings::placeholder,
+body.light-mode #clinical-history::placeholder {
+  color:#52677d !important;
+  -webkit-text-fill-color:#52677d !important;
+  opacity:1 !important;
+}
+body.light-mode #clinical-findings:focus,
+body.light-mode #clinical-history:focus {
+  outline:none !important;
+  border-color:#ffffff !important;
+  box-shadow:0 0 0 2px rgba(59,130,246,.28), 0 4px 10px rgba(15,23,42,.10) !important;
+}
+</style>
+
 </head>
 <body class="min-h-dvh flex flex-col overflow-x-hidden">
 
@@ -3398,27 +3507,27 @@
                 </div>
               </div>
               <div class="grid grid-cols-5 gap-1.5 w-full sm:w-[410px]">
-                <div class="vent-number flex flex-col items-center">
+                <div class="vent-number vital-field flex flex-col items-center">
                   <span class="text-[10px] text-teal-300 font-semibold">Vt</span>
                   <input id="in-slot-vt" type="number" inputmode="numeric" min="50" max="1500" placeholder="450" onchange="saveCurrentSlotVitals()"
                     class="w-full bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
                 </div>
-                <div class="vent-number flex flex-col items-center">
+                <div class="vent-number vital-field flex flex-col items-center">
                   <span class="text-[10px] text-teal-300 font-semibold">f</span>
                   <input id="in-slot-rr" type="number" inputmode="numeric" min="4" max="60" placeholder="14" onchange="saveCurrentSlotVitals()"
                     class="w-full bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
                 </div>
-                <div class="vent-number flex flex-col items-center">
+                <div class="vent-number vital-field flex flex-col items-center">
                   <span class="text-[10px] text-teal-300 font-semibold">Pi</span>
                   <input id="in-slot-pi" type="number" inputmode="numeric" min="0" max="80" placeholder="14" onchange="saveCurrentSlotVitals()"
                     class="w-full bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
                 </div>
-                <div class="vent-number flex flex-col items-center">
+                <div class="vent-number vital-field flex flex-col items-center">
                   <span class="text-[10px] text-teal-300 font-semibold">PEEP</span>
                   <input id="in-slot-peep" type="number" inputmode="numeric" min="0" max="30" placeholder="5" onchange="saveCurrentSlotVitals()"
                     class="w-full bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
                 </div>
-                <div class="vent-number flex flex-col items-center">
+                <div class="vent-number vital-field flex flex-col items-center">
                   <span class="text-[10px] text-teal-300 font-semibold">FiO₂</span>
                   <input id="in-slot-fio2" type="number" inputmode="numeric" min="21" max="100" placeholder="50" onchange="saveCurrentSlotVitals()"
                     class="w-full bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
@@ -3489,7 +3598,7 @@
           </div>
 
           <!-- Thông số máy thở cùng hàng với tên máy; 4 lựa chọn bàn giao nằm trên một hàng ở màn hình rộng -->
-          <div class="mb-2 grid grid-cols-1 md:grid-cols-12 gap-2.5 rounded-xl border border-teal-500/30 bg-slate-900/60 p-2">
+          <div class="mb-2 grid grid-cols-1 md:grid-cols-12 gap-2.5 rounded-xl border border-teal-500/30 p-2">
             <div class="md:col-span-2 min-w-0">
               <label for="vent-machine" class="block text-[10px] font-semibold text-teal-300 mb-1">Máy gây mê</label>
               <select id="vent-machine" onchange="saveVentAndNotes(); document.getElementById('vent-machine-other-wrap').classList.toggle('hidden', this.value !== 'Khác')"
@@ -5824,6 +5933,15 @@ function toggleHeaderDetails() {
       }
     }
 
+    // Tự thu gọn khung Hành chính khi chạm/click ra bên ngoài khung đang mở.
+    // Nút mở/thu gọn và các trường bên trong khung không kích hoạt hành vi này.
+    document.addEventListener('pointerdown', event => {
+      if (!document.body.classList.contains('admin-details-open')) return;
+      const target = event.target;
+      if (target?.closest?.('#header-collapsible-body, #toggle-header-btn')) return;
+      toggleHeaderDetails();
+    }, true);
+
     // Chặn thao tác nhập liệu và mở dropdown bên ngoài phần hành chính trong thời gian tạm mở.
     (function installAdminDetailsInteractionGuard() {
       const outsideAdmin = target => !target.closest('#header-collapsible-body, #toggle-header-btn');
@@ -6410,14 +6528,23 @@ function toggleHeaderDetails() {
         range.setAttribute('aria-label', 'Điều chỉnh ' + (input.id || 'chỉ số'));
         range.style.setProperty('--range-accent', accents[input.id] || '#0d9488');
         input.insertAdjacentElement('afterend', range);
+        const updateRangeProgress = () => {
+          const min = Number(range.min || 0), max = Number(range.max || 100);
+          const value = Number(range.value);
+          const pct = max > min ? Math.max(0, Math.min(100, (value - min) / (max - min) * 100)) : 0;
+          range.style.setProperty('--range-progress', pct + '%');
+        };
         const syncFromNumber = () => {
           if (input.value !== '') range.value = input.value;
+          updateRangeProgress();
         };
         input.addEventListener('input', syncFromNumber);
         range.addEventListener('input', () => {
           input.value = range.value;
+          updateRangeProgress();
           input.dispatchEvent(new Event('change', {bubbles:true}));
         });
+        updateRangeProgress();
       });
     }
 
@@ -6434,6 +6561,10 @@ function toggleHeaderDetails() {
         if (range?.classList.contains('vital-range')) {
           range.value = input.value !== '' ? input.value : (input.placeholder || range.min);
           range.disabled = input.disabled;
+          const min = Number(range.min || 0), max = Number(range.max || 100);
+          const value = Number(range.value);
+          const pct = max > min ? Math.max(0, Math.min(100, (value - min) / (max - min) * 100)) : 0;
+          range.style.setProperty('--range-progress', pct + '%');
         }
       });
     }
@@ -8345,9 +8476,10 @@ function toggleHeaderDetails() {
       document.getElementById('reminder-datetime').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
       document.getElementById('reminder-dose').value='';
       document.getElementById('medication-reminder-modal').classList.remove('hidden');
+      document.body.classList.add('medication-reminder-open');
       if('Notification' in window && Notification.permission==='default') Notification.requestPermission().catch(()=>{});
     }
-    function closeMedicationReminderModal(){document.getElementById('medication-reminder-modal').classList.add('hidden');}
+    function closeMedicationReminderModal(){document.getElementById('medication-reminder-modal').classList.add('hidden');document.body.classList.remove('medication-reminder-open');}
     function saveMedicationReminder(){
       const drug=getAllBolusDrugs().find(x=>String(x.id)===String(document.getElementById('reminder-drug').value));
       const amount=Number(document.getElementById('reminder-dose').value), raw=document.getElementById('reminder-datetime').value, due=new Date(raw);
@@ -10780,5 +10912,567 @@ function toggleHeaderDetails() {
     })();
 
 </script>
-</body>
+
+<style id="pastel-profile-and-dialogs">
+/* Đồng bộ phong cách pastel cho Hồ sơ và ba hộp thoại được yêu cầu.
+   Chỉ tác động ở chế độ sáng; giao diện tối và logic ứng dụng giữ nguyên. */
+body.light-mode #archive-modal > div,
+body.light-mode #add-drug-modal > div,
+body.light-mode #add-fluid-modal > div,
+body.light-mode #medication-reminder-modal > div {
+  background:linear-gradient(135deg,#f0f7ff 0%,#f8fbff 58%,#ffffff 100%) !important;
+  color:#172b43 !important;
+  border:2px solid #ffffff !important;
+  box-shadow:0 12px 32px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+body.light-mode #archive-modal h3,
+body.light-mode #add-drug-modal h3,
+body.light-mode #add-fluid-modal h3,
+body.light-mode #medication-reminder-modal h3 {
+  color:#102a43 !important;
+}
+body.light-mode #archive-modal p,
+body.light-mode #add-drug-modal label,
+body.light-mode #add-fluid-modal label,
+body.light-mode #medication-reminder-modal label {
+  color:#334e68 !important;
+}
+body.light-mode #archive-modal input:not([type="file"]),
+body.light-mode #archive-modal select,
+body.light-mode #archive-modal textarea,
+body.light-mode #add-drug-modal input:not([type="checkbox"]),
+body.light-mode #add-drug-modal select,
+body.light-mode #add-drug-modal textarea,
+body.light-mode #add-fluid-modal input:not([type="checkbox"]),
+body.light-mode #add-fluid-modal select,
+body.light-mode #add-fluid-modal textarea,
+body.light-mode #medication-reminder-modal input,
+body.light-mode #medication-reminder-modal select,
+body.light-mode #medication-reminder-modal textarea {
+  background:linear-gradient(115deg,#e8f3ff,#f5faff) !important;
+  color:#102a43 !important;
+  -webkit-text-fill-color:#102a43 !important;
+  border:2px solid #ffffff !important;
+  box-shadow:0 3px 9px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.96) !important;
+  font-weight:600 !important;
+  color-scheme:light;
+}
+body.light-mode #archive-modal input::placeholder,
+body.light-mode #add-drug-modal input::placeholder,
+body.light-mode #add-fluid-modal input::placeholder,
+body.light-mode #medication-reminder-modal input::placeholder {
+  color:#52677d !important;
+  -webkit-text-fill-color:#52677d !important;
+  opacity:1 !important;
+}
+body.light-mode #archive-modal input:focus,
+body.light-mode #archive-modal select:focus,
+body.light-mode #add-drug-modal input:focus,
+body.light-mode #add-drug-modal select:focus,
+body.light-mode #add-fluid-modal input:focus,
+body.light-mode #add-fluid-modal select:focus,
+body.light-mode #medication-reminder-modal input:focus,
+body.light-mode #medication-reminder-modal select:focus {
+  outline:none !important;
+  border-color:#ffffff !important;
+  box-shadow:0 0 0 2px rgba(59,130,246,.28),0 4px 10px rgba(15,23,42,.10) !important;
+}
+/* Các vùng nhóm trường cũng dùng nền màu nhẹ thay vì mảng xám đậm. */
+body.light-mode #add-drug-modal .bg-slate-950,
+body.light-mode #add-drug-modal .bg-slate-950\/80,
+body.light-mode #add-fluid-modal .bg-slate-950,
+body.light-mode #add-fluid-modal .bg-slate-950\/80,
+body.light-mode #medication-reminder-modal .bg-amber-950\/30 {
+  background:linear-gradient(120deg,#eaf4ff,#f7fbff) !important;
+  border-color:#ffffff !important;
+}
+body.light-mode #archive-modal button,
+body.light-mode #add-drug-modal button:not(#new-drug-route-bolus):not(#new-drug-route-infusion),
+body.light-mode #add-fluid-modal button:not(#new-fluid-dir-in):not(#new-fluid-dir-out),
+body.light-mode #medication-reminder-modal button {
+  border-color:#ffffff !important;
+  box-shadow:0 2px 7px rgba(15,23,42,.07) !important;
+}
+/* Nút hành động: màu nền pastel, chữ tối và dễ phân biệt. */
+body.light-mode #archive-modal button[onclick*="export"],
+body.light-mode #archive-modal button[onclick*="Backup"],
+body.light-mode #add-drug-modal button[onclick="saveNewCustomDrug()"],
+body.light-mode #add-fluid-modal button[onclick="saveNewCustomFluid()"],
+body.light-mode #medication-reminder-modal button[onclick="saveMedicationReminder()"] {
+  background:linear-gradient(120deg,#bbf7d0,#dcfce7) !important;
+  color:#14532d !important;
+}
+body.light-mode #archive-modal button[onclick*="import"],
+body.light-mode #archive-modal button[onclick*="click()"] {
+  background:linear-gradient(120deg,#dbeafe,#eff6ff) !important;
+  color:#1e40af !important;
+}
+body.light-mode #archive-modal button[onclick*="delete"],
+body.light-mode #medication-reminder-modal button[onclick="closeMedicationReminderModal()"] {
+  background:linear-gradient(120deg,#ffe4e6,#fff1f2) !important;
+  color:#9f1239 !important;
+}
+body.light-mode #add-drug-modal button[onclick="closeAddDrugModal()"],
+body.light-mode #add-fluid-modal button[onclick="closeAddFluidModal()"],
+body.light-mode #medication-reminder-modal button[onclick="closeMedicationReminderModal()"] {
+  background:linear-gradient(120deg,#e2e8f0,#f8fafc) !important;
+  color:#334155 !important;
+}
+body.light-mode #add-drug-modal button[onclick="closeAddDrugModal()"],
+body.light-mode #add-fluid-modal button[onclick="closeAddFluidModal()"] {
+  background:linear-gradient(120deg,#e2e8f0,#f8fafc) !important;
+  color:#334155 !important;
+}
+body.light-mode #medication-reminder-modal button[onclick="saveMedicationReminder()"] {
+  background:linear-gradient(120deg,#fde68a,#fef3c7) !important;
+  color:#78350f !important;
+}
+body.light-mode #archive-list > *,
+body.light-mode #archive-modal .archive-record-item {
+  border-color:#ffffff !important;
+}
+body.light-mode #archive-modal button:hover,
+body.light-mode #add-drug-modal button:hover,
+body.light-mode #add-fluid-modal button:hover,
+body.light-mode #medication-reminder-modal button:hover {
+  filter:brightness(.98);
+}
+/* Trên iPhone/iPad, ẩn thanh header ứng dụng khi hộp thoại nhắc thuốc đang mở. */
+@media screen and (max-width:1024px) and (pointer:coarse) {
+  body.medication-reminder-open #app-workspace > header { display:none !important; }
+  body.medication-reminder-open #medication-reminder-modal { z-index:9999 !important; }
+}
+
+
+/* Pastel polish — Medtimeline, date/time pickers and vital/ventilation entry panel. */
+body.light-mode #tab-panel-medtimeline {
+  background:linear-gradient(135deg,#f0f9ff 0%,#f0fdfa 52%,#f8fafc 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 5px 18px rgba(51,65,85,.075), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-axis {
+  background:linear-gradient(110deg,#eaf5ff,#eefbf8) !important;
+  border-color:#fff !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-axis-label,
+body.light-mode #tab-panel-medtimeline .med-timeline-row,
+body.light-mode #tab-panel-medtimeline .med-timeline-drug {
+  border-color:#fff !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-row {
+  background:linear-gradient(110deg,rgba(224,242,254,.72),rgba(236,253,245,.68)) !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-row:nth-child(even) {
+  background:linear-gradient(110deg,rgba(239,246,255,.9),rgba(240,253,250,.86)) !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-drug,
+body.light-mode #tab-panel-medtimeline .med-timeline-bolus-label,
+body.light-mode #tab-panel-medtimeline .med-timeline-infusion-label {
+  color:#172b43 !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-tick,
+body.light-mode #tab-panel-medtimeline .med-timeline-axis-label,
+body.light-mode #tab-panel-medtimeline .med-timeline-bolus-time {
+  color:#334155 !important;
+}
+body.light-mode #tab-panel-medtimeline #medication-timeline-empty {
+  background:linear-gradient(120deg,#eff6ff,#f0fdfa) !important;
+  border:2px dashed #fff !important;
+  color:#334155 !important;
+}
+body.light-mode #tab-panel-medtimeline .med-timeline-infusion {
+  border-color:rgba(255,255,255,.98) !important;
+  box-shadow:0 1px 4px rgba(51,65,85,.08);
+}
+
+/* Ngày/giờ: cùng ngôn ngữ pastel, viền trắng và chữ đậm trên nền sáng. */
+body.light-mode input[type="date"],
+body.light-mode input[type="time"],
+body.light-mode input[type="datetime-local"] {
+  background:linear-gradient(125deg,#eff6ff 0%,#f0fdfa 100%) !important;
+  color:#172b43 !important;
+  border:2px solid #fff !important;
+  border-radius:10px !important;
+  box-shadow:0 2px 7px rgba(51,65,85,.055), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  color-scheme:light;
+}
+body.light-mode input[type="date"]:focus,
+body.light-mode input[type="time"]:focus,
+body.light-mode input[type="datetime-local"]:focus {
+  outline:none !important;
+  border-color:#fff !important;
+  box-shadow:0 0 0 3px rgba(56,189,248,.17),0 4px 12px rgba(51,65,85,.09) !important;
+}
+
+/* Khung Nhập sinh hiệu & Thông số máy thở. */
+body.light-mode #fullscreen-inputs-dropdown > summary {
+  background:linear-gradient(115deg,#eaf5ff 0%,#eafaf7 52%,#fff7e8 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 3px 10px rgba(51,65,85,.065),inset 0 1px 0 rgba(255,255,255,.9) !important;
+  color:#172b43 !important;
+}
+body.light-mode #fullscreen-inputs-dropdown .vital-field,
+body.light-mode #fullscreen-inputs-dropdown > div > .grid > div:has(#in-mac),
+body.light-mode #additional-vitals-fields > div {
+  background:linear-gradient(135deg,#eef6ff 0%,#effaf8 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 2px 8px rgba(51,65,85,.055),inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+body.light-mode #fullscreen-inputs-dropdown .vital-field:focus-within,
+body.light-mode #fullscreen-inputs-dropdown > div > .grid > div:has(#in-mac):focus-within,
+body.light-mode #additional-vitals-fields > div:focus-within {
+  border-color:#fff !important;
+  box-shadow:0 0 0 3px rgba(20,184,166,.14),0 4px 12px rgba(51,65,85,.075) !important;
+}
+body.light-mode #fullscreen-inputs-dropdown .clinical-vent-panel {
+  background:linear-gradient(125deg,#eafaf7 0%,#eff6ff 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 3px 10px rgba(51,65,85,.055),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+body.light-mode #fullscreen-inputs-dropdown .clinical-vent-panel .vent-heading {
+  color:#134e4a !important;
+}
+
+/* Ambient shadow nhẹ cho nút chức năng và nút xác nhận; không đổi màu nhận diện. */
+#app-workspace button,
+#chart-quick-actions button,
+#custom-event-modal button,
+#add-drug-modal button,
+#add-fluid-modal button,
+#medication-reminder-modal button,
+#reset-modal button,
+#archive-modal button,
+#universal-input-modal button,
+#universal-confirm-modal button {
+  box-shadow:0 2px 7px rgba(15,23,42,.09),0 1px 2px rgba(15,23,42,.045);
+  transition:box-shadow .16s ease,filter .16s ease,transform .16s ease;
+}
+#app-workspace button:hover,
+#chart-quick-actions button:hover,
+#custom-event-modal button:hover,
+#add-drug-modal button:hover,
+#add-fluid-modal button:hover,
+#medication-reminder-modal button:hover,
+#reset-modal button:hover,
+#archive-modal button:hover,
+#universal-input-modal button:hover,
+#universal-confirm-modal button:hover {
+  box-shadow:0 4px 11px rgba(15,23,42,.12),0 1px 3px rgba(15,23,42,.055);
+}
+#app-workspace button:active,
+#chart-quick-actions button:active,
+#custom-event-modal button:active,
+#add-drug-modal button:active,
+#add-fluid-modal button:active,
+#medication-reminder-modal button:active,
+#reset-modal button:active,
+#archive-modal button:active,
+#universal-input-modal button:active,
+#universal-confirm-modal button:active {
+  box-shadow:0 1px 3px rgba(15,23,42,.10);
+}
+body:not(.light-mode) #app-workspace button,
+body:not(.light-mode) #chart-quick-actions button,
+body:not(.light-mode) #custom-event-modal button,
+body:not(.light-mode) #add-drug-modal button,
+body:not(.light-mode) #add-fluid-modal button,
+body:not(.light-mode) #medication-reminder-modal button,
+body:not(.light-mode) #reset-modal button,
+body:not(.light-mode) #archive-modal button,
+body:not(.light-mode) #universal-input-modal button,
+body:not(.light-mode) #universal-confirm-modal button {
+  box-shadow:0 2px 8px rgba(0,0,0,.20),0 1px 2px rgba(0,0,0,.12);
+}
+@media (prefers-reduced-motion:reduce) {
+  #app-workspace button,#chart-quick-actions button,#custom-event-modal button,
+  #add-drug-modal button,#add-fluid-modal button,#medication-reminder-modal button,
+  #reset-modal button,#archive-modal button,#universal-input-modal button,#universal-confirm-modal button {
+    transition:none !important;
+  }
+}
+
+</style>
+
+<style id="bolus-summary-neutral-appearance">
+/* Chỉ hoàn nguyên giao diện khu vực Tổng hợp thuốc đã tiêm (Cộng dồn).
+   Không tác động các nhãn thuốc/dịch/Bolus ở những khu vực khác. */
+#tab-panel-bolus > div > div.bg-slate-900\/90:has(#bolus-summary-list) {
+  background:#f1f5f9 !important;
+  background-image:none !important;
+  border:1px solid #cbd5e1 !important;
+  box-shadow:none !important;
+}
+#bolus-summary-list { color:#1e293b; }
+#bolus-summary-list > * { color:#334155; }
+#tab-panel-bolus:has(#bolus-summary-list) #bolus-summary-list button,
+#tab-panel-bolus:has(#bolus-summary-list) #bolus-summary-list [role="button"] {
+  box-shadow:none !important;
+  filter:none !important;
+  transform:none !important;
+  text-shadow:none !important;
+}
+body.light-mode #tab-panel-bolus > div > div:has(#bolus-summary-list) {
+  background:#f1f5f9 !important;
+  border-color:#cbd5e1 !important;
+}
+body.light-mode #tab-panel-bolus:has(#bolus-summary-list) #bolus-summary-list,
+body.light-mode #tab-panel-bolus:has(#bolus-summary-list) #bolus-summary-list * {
+  color:#1e293b !important;
+}
+body:not(.light-mode) #tab-panel-bolus > div > div:has(#bolus-summary-list) {
+  background:#1e293b !important;
+  border-color:#475569 !important;
+}
+body:not(.light-mode) #tab-panel-bolus:has(#bolus-summary-list) #bolus-summary-list,
+body:not(.light-mode) #tab-panel-bolus:has(#bolus-summary-list) #bolus-summary-list * {
+  color:#e2e8f0 !important;
+}
+</style>
+
+
+<style id="neutral-previous-level-and-vent-inputs">
+/* Giao diện trung tính cho nút giữ/lấy mốc trước và các ô Máy thở mốc này.
+   Chỉ thay đổi trình bày; giữ nguyên ID, sự kiện và logic nhập/lưu dữ liệu. */
+#active-slot-quick-controls .quick-clone-btn,
+#active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"] {
+  background:#e2e8f0 !important;
+  color:#334155 !important;
+  border:1px solid #cbd5e1 !important;
+  box-shadow:none !important;
+  filter:none !important;
+  text-shadow:none !important;
+  transform:none !important;
+}
+#active-slot-quick-controls .quick-clone-btn:hover,
+#active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"]:hover,
+#active-slot-quick-controls .quick-clone-btn:active,
+#active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"]:active {
+  background:#cbd5e1 !important;
+  box-shadow:none !important;
+  filter:none !important;
+  transform:none !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number {
+  background:#f1f5f9 !important;
+  border:1px solid #cbd5e1 !important;
+  border-radius:8px;
+  padding:6px 4px;
+  box-shadow:none !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number > span {
+  color:#475569 !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number input {
+  color:#0f172a !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number input::placeholder {
+  color:#94a3b8 !important;
+  opacity:1;
+}
+body:not(.light-mode) #active-slot-quick-controls .quick-clone-btn,
+body:not(.light-mode) #active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"] {
+  background:#334155 !important;
+  color:#e2e8f0 !important;
+  border-color:#64748b !important;
+}
+body:not(.light-mode) #active-slot-quick-controls .quick-clone-btn:hover,
+body:not(.light-mode) #active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"]:hover,
+body:not(.light-mode) #active-slot-quick-controls .quick-clone-btn:active,
+body:not(.light-mode) #active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"]:active {
+  background:#475569 !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number {
+  background:#1e293b !important;
+  border-color:#475569 !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number > span {
+  color:#cbd5e1 !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number input {
+  color:#f8fafc !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number input::placeholder {
+  color:#64748b !important;
+}
+
+
+</style>
+
+<style id="ventilator-vital-cell-effects">
+/* Thanh trượt máy thở theo phong cách clinical pastel; giữ nguyên logic và bố cục ô. */
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
+  box-sizing:border-box;
+  min-width:0;
+  padding:7px 6px 5px !important;
+  border:1px solid #cbd5e1 !important;
+  border-radius:11px !important;
+  background:#f1f5f9 !important;
+  box-shadow:0 2px 8px rgba(15,23,42,.045),inset 0 1px 0 rgba(255,255,255,.65) !important;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field:focus-within {
+  border-color:var(--range-accent,#159b89) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--range-accent,#159b89) 18%,transparent),0 4px 12px rgba(15,23,42,.06) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field > span { color:#475569 !important; }
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input[type="number"] {
+  box-sizing:border-box;width:100%;min-height:29px !important;padding:1px 2px !important;
+  color:#0f172a !important;background:transparent !important;border:0 !important;
+  box-shadow:none !important;text-shadow:none !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input::placeholder { color:#94a3b8 !important;opacity:1; }
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range {
+  display:block;width:100%;height:22px;margin:4px 0 0;padding:0;
+  border:0;border-radius:999px;appearance:none;-webkit-appearance:none;
+  background:transparent;cursor:pointer;touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-runnable-track {
+  height:7px;border-radius:999px;
+  background:linear-gradient(90deg,var(--range-accent,#159b89) 0%,var(--range-accent,#159b89) var(--range-progress,0%),#dbe3e9 var(--range-progress,0%),#dbe3e9 100%);
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.08);
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-track {
+  height:7px;border-radius:999px;background:#dbe3e9;box-shadow:inset 0 1px 2px rgba(15,23,42,.08);
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-progress {
+  height:7px;border-radius:999px;background:var(--range-accent,#159b89);
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-thumb {
+  appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:-7.5px;
+  border-radius:50%;background:var(--range-accent,#159b89);border:4px solid #fff;
+  box-shadow:0 2px 8px rgba(15,23,42,.24),0 0 0 1px rgba(255,255,255,.65);
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-thumb {
+  width:15px;height:15px;border-radius:50%;background:var(--range-accent,#159b89);
+  border:4px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.24);
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range:focus-visible { outline:0; }
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--range-accent,#159b89) 22%,transparent),0 2px 8px rgba(15,23,42,.24);
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
+  background:#172334 !important;border-color:#334155 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field:focus-within {
+  border-color:var(--range-accent,#2dd4bf) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--range-accent,#2dd4bf) 20%,transparent),0 4px 12px rgba(0,0,0,.18) !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field > span { color:#cbd5e1 !important; }
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input[type="number"] { color:#f8fafc !important; }
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input::placeholder { color:#64748b !important; }
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-runnable-track {
+  background:linear-gradient(90deg,var(--range-accent,#159b89) 0%,var(--range-accent,#159b89) var(--range-progress,0%),#475569 var(--range-progress,0%),#475569 100%);
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-track { background:#475569; }
+@media (prefers-reduced-motion:no-preference) {
+  #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-thumb { transition:box-shadow .15s ease,transform .15s ease; }
+  #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range:active::-webkit-slider-thumb { transform:scale(1.06); }
+}
+</style>
+
+
+<style id="ventilator-vital-color-effects">
+/* Đồng bộ màu nhận diện của các ô máy thở với các ô sinh hiệu.
+   Mỗi ô dùng màu accent riêng đã được gán cho thanh trượt tương ứng. */
+#active-slot-toolbar .clinical-vent-panel {
+  padding:10px !important;
+  border:1px solid #f2d98a !important;
+  border-radius:14px !important;
+  background:linear-gradient(125deg,#fff8dc 0%,#fff4c7 48%,#fffaf0 100%) !important;
+  box-shadow:0 3px 12px rgba(161,98,7,.07),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--range-accent,#159b89) 10%,#fff) 0%,
+    color-mix(in srgb,var(--range-accent,#159b89) 4%,#fff) 100%) !important;
+  border:1px solid color-mix(in srgb,var(--range-accent,#159b89) 34%,#fff) !important;
+  box-shadow:0 2px 8px rgba(15,23,42,.045),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field > span {
+  color:color-mix(in srgb,var(--range-accent,#159b89) 78%,#263445) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input[type="number"] {
+  color:color-mix(in srgb,var(--range-accent,#159b89) 62%,#172536) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field:focus-within {
+  border-color:var(--range-accent,#159b89) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--range-accent,#159b89) 17%,transparent),
+             0 4px 12px rgba(15,23,42,.07) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-heading {
+  color:#8a5a08 !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vital-range::-webkit-slider-runnable-track {
+  background:linear-gradient(90deg,var(--range-accent,#159b89) 0%,var(--range-accent,#159b89) var(--range-progress,0%),
+    color-mix(in srgb,var(--range-accent,#159b89) 12%,#fff) var(--range-progress,0%),
+    color-mix(in srgb,var(--range-accent,#159b89) 12%,#fff) 100%) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vital-range::-moz-range-track {
+  background:color-mix(in srgb,var(--range-accent,#159b89) 12%,#fff) !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vital-range::-moz-range-progress {
+  background:var(--range-accent,#159b89) !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel {
+  background:linear-gradient(125deg,#302b1b 0%,#292719 52%,#242333 100%) !important;
+  border-color:#806a35 !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--range-accent,#159b89) 17%,#172334) 0%,
+    color-mix(in srgb,var(--range-accent,#159b89) 9%,#172334) 100%) !important;
+  border-color:color-mix(in srgb,var(--range-accent,#159b89) 48%,#334155) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field > span {
+  color:color-mix(in srgb,var(--range-accent,#159b89) 68%,#f8fafc) !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input[type="number"] {
+  color:#f8fafc !important;
+}
+body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-heading {
+  color:#fde68a !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field { transition:none !important; }
+}
+</style>
+
+
+<style id="ventilator-cell-white-borders">
+/* Viền trắng đồng nhất cho từng ô thông số máy thở, ở cả sáng và tối. */
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
+  border:1px solid #ffffff !important;
+}
+#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field:focus-within {
+  border-color:#ffffff !important;
+}
+
+
+    /* Máy thở mốc này: bỏ lớp nền của khung, giữ viền và các ô điều khiển. */
+    #active-slot-toolbar .clinical-vent-panel {
+      background:transparent !important;
+      border:1px solid #b9ddd8 !important;
+      box-shadow:none !important;
+    }
+    body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel {
+      border-color:#245b5a !important;
+    }
+
+
+    /* Chỉ bỏ nền của đúng khung thông số máy thở tại mốc thời gian. */
+    #active-slot-toolbar .clinical-vent-panel.flex.flex-col.gap-3 {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+</style>
+\n</body>
 </html>
