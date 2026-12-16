@@ -142,11 +142,11 @@
     }
     /* Header: Soft Pastel Gradient Tint chỉ áp dụng ở chế độ sáng. */
     body.light-mode #app-workspace > header {
-      background:linear-gradient(112deg,#dff2ff 0%,#eaf5ff 48%,#fff2c9 100%) !important;
-      background-color:#eaf5ff !important;
+      background:linear-gradient(112deg,#eee6ff 0%,#f7f3ff 52%,#ffffff 100%) !important;
+      background-color:#f7f3ff !important;
       color:#334155 !important;
-      border-bottom-color:#d8e5ec !important;
-      box-shadow:0 4px 16px rgba(71,95,115,.12) !important;
+      border-bottom-color:#e5def2 !important;
+      box-shadow:0 4px 16px rgba(91,76,120,.12) !important;
     }
     body.light-mode #app-workspace > header h1,
     body.light-mode #app-workspace > header p,
@@ -158,21 +158,21 @@
 
     /* Dose calculator bar: đảo chiều gradient, chỉ áp dụng ở chế độ sáng. */
     body.light-mode #dose-calculator-bar {
-      background:linear-gradient(112deg,#fff3d2 0%,#eff7ff 52%,#e3f3ff 100%) !important;
-      background-color:#eff7ff !important;
-      border:1px solid #d6e5ee !important;
-      color:#334155 !important;
-      box-shadow:0 3px 12px rgba(71,95,115,.10) !important;
+      background:linear-gradient(112deg,#ffffff 0%,#f8f5ff 48%,#eee6ff 100%) !important;
+      background-color:#f8f5ff !important;
+      border:1px solid #e3dcf0 !important;
+      color:#273449 !important;
+      box-shadow:0 3px 12px rgba(91,76,120,.10) !important;
     }
     body.light-mode #dose-calculator-bar .text-slate-400,
-    body.light-mode #dose-calculator-bar .text-slate-300 { color:#64748b !important; }
-    body.light-mode #dose-calculator-bar #calc-ibw { color:#25618a !important; }
-    body.light-mode #dose-calculator-bar .text-yellow-300 { color:#9a6700 !important; }
-    body.light-mode #dose-calculator-bar .text-sky-300 { color:#176b9a !important; }
-    body.light-mode #dose-calculator-bar .text-rose-300 { color:#b45365 !important; }
-    body.light-mode #dose-calculator-bar .text-teal-300 { color:#147d78 !important; }
-    body.light-mode #dose-calculator-bar #duration-anes { color:#16734b !important; }
-    body.light-mode #dose-calculator-bar #duration-surg { color:#986515 !important; }
+    body.light-mode #dose-calculator-bar .text-slate-300 { color:#475569 !important; }
+    body.light-mode #dose-calculator-bar #calc-ibw { color:#174f75 !important; }
+    body.light-mode #dose-calculator-bar .text-yellow-300 { color:#805300 !important; }
+    body.light-mode #dose-calculator-bar .text-sky-300 { color:#12577f !important; }
+    body.light-mode #dose-calculator-bar .text-rose-300 { color:#963b51 !important; }
+    body.light-mode #dose-calculator-bar .text-teal-300 { color:#105f59 !important; }
+    body.light-mode #dose-calculator-bar #duration-anes { color:#12613f !important; }
+    body.light-mode #dose-calculator-bar #duration-surg { color:#80530d !important; }
 
     /* Mở hành chính dạng lớp phủ: che phần giao diện bên dưới, gồm cả vùng nút/mũi tên nổi.
        Áp dụng đồng nhất cho iPhone và iPad; nội dung dài có thể cuộn bên trong. */
@@ -530,7 +530,8 @@
       #main-workspace.meds-panel-hidden #section-meds-fluids { display:flex !important; }
       #main-workspace.meds-panel-hidden #section-monitoring { grid-column:span 7 / span 7 !important; }
     }
-\n    /* Chế độ xem/xuất phiếu: ẩn hoàn toàn ngăn kéo và nút mở nổi. */
+
+    /* Chế độ xem/xuất phiếu: ẩn hoàn toàn ngăn kéo và nút mở nổi. */
     body.print-preview-active #clinical-drawer,
     body.print-preview-active #clinical-drawer-backdrop,
     body.print-preview-active #clinical-drawer-open {
@@ -2961,7 +2962,6 @@ body.light-mode #clinical-history:focus {
             <p id="mobile-pt-summary" class="text-[11px] text-amber-300 font-medium sm:hidden truncate max-w-[190px]">
               Chưa nhập tên BN • 60kg
             </p>
-            <p class="hidden sm:block text-[11px] text-slate-400">Chuẩn nhãn ISO 26825 • Tối ưu thao tác 1 chạm</p>
             <p class="text-[9px] leading-tight text-slate-500 font-normal tracking-wide">© 2026 LEHOANGTINH. All rights reserved.</p>
           </div>
 </div>
@@ -11635,7 +11635,8 @@ body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-heading {
       background-image: none !important;
     }
 </style>
-\n
+
+
 
 <style id="quick-actions-and-flat-time-controls">
 /* Giờ thực hiện và các thao tác sửa/xóa: bỏ viền sáng và bóng nổi không cần thiết. */
