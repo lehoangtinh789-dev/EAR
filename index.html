@@ -3159,49 +3159,49 @@ body.light-mode #clinical-history:focus {
             </div>
             <p class="mt-2 text-[10px] text-slate-500">Bảng tính cần có 3 tab: ChanDoan, PhuongPhap, NhanVien. Ứng dụng chỉ đọc dữ liệu; việc đổi link chỉ lưu trên trình duyệt/máy này.</p>
           </details>
-          <p class="text-[10px] text-slate-500 mb-2">Danh bạ dùng chung ở chế độ chỉ đọc. Nhập mã NV để tự điền họ tên.</p>
+          <p class="text-[10px] text-slate-500 mb-2">Danh bạ dùng chung ở chế độ chỉ đọc. Nhập mã nhân viên hoặc họ tên để tìm và chọn nhân sự phù hợp.</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             <div>
               <label class="block text-[10px] text-rose-300 font-semibold">PTV 1 (Chính)</label>
-              <input id="team-surg1-code" type="text" placeholder="Mã NV PTV 1" oninput="applyStaffCode('surg1')" onkeydown="handleStaffSuggestionKey(event, 'surg1')" onblur="setTimeout(() => hideStaffSuggestions('surg1'), 180)" autocomplete="off"
-                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 mb-1 text-[11px] font-mono text-amber-200 focus:border-sky-400 focus:outline-none" />
-              <input id="team-surg1" type="text" placeholder="BS. ..." oninput="updateTeamInfo()"
-                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-surg1-lookup" type="text" placeholder="Nhập mã NV hoặc họ tên BS PTV 1" oninput="applyStaffLookup('surg1')" onkeydown="handleStaffSuggestionKey(event, 'surg1')" onblur="setTimeout(() => hideStaffSuggestions('surg1'), 180)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-surg1-code" type="hidden" />
+              <input id="team-surg1" type="hidden" />
             </div>
             <div>
               <label class="block text-[10px] text-rose-300/80 font-semibold">PTV 2 (Phụ 1)</label>
-              <input id="team-surg2-code" type="text" placeholder="Mã NV PTV 2" oninput="applyStaffCode('surg2')" onkeydown="handleStaffSuggestionKey(event, 'surg2')" onblur="setTimeout(() => hideStaffSuggestions('surg2'), 180)" autocomplete="off"
-                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 mb-1 text-[11px] font-mono text-amber-200 focus:border-sky-400 focus:outline-none" />
-              <input id="team-surg2" type="text" placeholder="BS. ..." oninput="updateTeamInfo()"
-                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-surg2-lookup" type="text" placeholder="Nhập mã NV hoặc họ tên BS PTV 2" oninput="applyStaffLookup('surg2')" onkeydown="handleStaffSuggestionKey(event, 'surg2')" onblur="setTimeout(() => hideStaffSuggestions('surg2'), 180)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-surg2-code" type="hidden" />
+              <input id="team-surg2" type="hidden" />
             </div>
             <div>
               <label class="block text-[10px] text-rose-300/80 font-semibold">PTV 3 (Phụ 2)</label>
-              <input id="team-surg3-code" type="text" placeholder="Mã NV PTV 3" oninput="applyStaffCode('surg3')" onkeydown="handleStaffSuggestionKey(event, 'surg3')" onblur="setTimeout(() => hideStaffSuggestions('surg3'), 180)" autocomplete="off"
-                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 mb-1 text-[11px] font-mono text-amber-200 focus:border-sky-400 focus:outline-none" />
-              <input id="team-surg3" type="text" placeholder="BS. ..." oninput="updateTeamInfo()"
-                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-surg3-lookup" type="text" placeholder="Nhập mã NV hoặc họ tên BS PTV 3" oninput="applyStaffLookup('surg3')" onkeydown="handleStaffSuggestionKey(event, 'surg3')" onblur="setTimeout(() => hideStaffSuggestions('surg3'), 180)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-surg3-code" type="hidden" />
+              <input id="team-surg3" type="hidden" />
             </div>
             <div>
               <label class="block text-[10px] text-sky-300 font-semibold">BS Gây mê 1</label>
-              <input id="team-anes1-code" type="text" placeholder="Mã NV BS GM 1" oninput="applyStaffCode('anes1')" onkeydown="handleStaffSuggestionKey(event, 'anes1')" onblur="setTimeout(() => hideStaffSuggestions('anes1'), 180)" autocomplete="off"
-                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 mb-1 text-[11px] font-mono text-amber-200 focus:border-sky-400 focus:outline-none" />
-              <input id="team-anes1" type="text" placeholder="BS. ..." oninput="updateTeamInfo()"
-                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-anes1-lookup" type="text" placeholder="Nhập mã NV hoặc họ tên BS Gây mê 1" oninput="applyStaffLookup('anes1')" onkeydown="handleStaffSuggestionKey(event, 'anes1')" onblur="setTimeout(() => hideStaffSuggestions('anes1'), 180)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-anes1-code" type="hidden" />
+              <input id="team-anes1" type="hidden" />
             </div>
             <div>
               <label class="block text-[10px] text-sky-300/80 font-semibold">BS Gây mê 2</label>
-              <input id="team-anes2-code" type="text" placeholder="Mã NV BS GM 2" oninput="applyStaffCode('anes2')" onkeydown="handleStaffSuggestionKey(event, 'anes2')" onblur="setTimeout(() => hideStaffSuggestions('anes2'), 180)" autocomplete="off"
-                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 mb-1 text-[11px] font-mono text-amber-200 focus:border-sky-400 focus:outline-none" />
-              <input id="team-anes2" type="text" placeholder="BS. ..." oninput="updateTeamInfo()"
-                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-anes2-lookup" type="text" placeholder="Nhập mã NV hoặc họ tên BS Gây mê 2" oninput="applyStaffLookup('anes2')" onkeydown="handleStaffSuggestionKey(event, 'anes2')" onblur="setTimeout(() => hideStaffSuggestions('anes2'), 180)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-anes2-code" type="hidden" />
+              <input id="team-anes2" type="hidden" />
             </div>
             <div>
               <label class="block text-[10px] text-emerald-300 font-semibold">KTV Gây mê</label>
-              <input id="team-tech1-code" type="text" placeholder="Mã NV KTV" oninput="applyStaffCode('tech1')" onkeydown="handleStaffSuggestionKey(event, 'tech1')" onblur="setTimeout(() => hideStaffSuggestions('tech1'), 180)" autocomplete="off"
-                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 mb-1 text-[11px] font-mono text-amber-200 focus:border-sky-400 focus:outline-none" />
-              <input id="team-tech1" type="text" placeholder="KTV / ĐD. ..." oninput="updateTeamInfo()"
-                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-tech1-lookup" type="text" placeholder="Nhập mã NV hoặc họ tên KTV Gây mê" oninput="applyStaffLookup('tech1')" onkeydown="handleStaffSuggestionKey(event, 'tech1')" onblur="setTimeout(() => hideStaffSuggestions('tech1'), 180)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              <input id="team-tech1-code" type="hidden" />
+              <input id="team-tech1" type="hidden" />
             </div>
           </div>
         </div>
@@ -3978,11 +3978,11 @@ body.light-mode #clinical-history:focus {
             class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:border-amber-400 focus:outline-none" />
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
+        <div class="grid grid-cols-3 gap-2 items-end custom-event-time-row">
+          <div class="min-w-0">
             <label class="block text-slate-400 font-semibold mb-1">3. Biểu tượng & Màu</label>
             <select id="custom-event-icon"
-              class="w-full bg-slate-800 border border-slate-600 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-white focus:border-amber-400 focus:outline-none">
+              class="w-full min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-2 py-2.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none">
               <option value="🟢">Xanh lá (Mê / Khởi đầu)</option>
               <option value="🔵">Xanh dương (Đường thở / Thủ thuật)</option>
               <option value="🔴">Đỏ (Can thiệp / Quan trọng)</option>
@@ -3992,10 +3992,15 @@ body.light-mode #clinical-history:focus {
             </select>
           </div>
 
-          <div>
-            <label class="block text-slate-400 font-semibold mb-1">4. Thời điểm gắn mốc</label>
+          <div class="min-w-0">
+            <label class="block text-slate-400 font-semibold mb-1">4. Giờ</label>
             <input id="custom-event-time" type="time"
-              class="w-full bg-slate-800 border border-slate-600 rounded-xl px-2.5 py-2 text-sm font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
+              class="w-full min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-1.5 py-2 text-xs font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
+          </div>
+          <div class="min-w-0">
+            <label class="block text-slate-400 font-semibold mb-1">Ngày</label>
+            <input id="custom-event-date" type="date"
+              class="w-full min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-1.5 py-2 text-xs font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
           </div>
         </div>
 
@@ -5536,6 +5541,78 @@ body.light-mode #clinical-history:focus {
       reader.readAsText(file, 'UTF-8');
     }
 
+
+    function normalizeStaffSearch(value) {
+      return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/gi, 'd').toLocaleLowerCase('vi').replace(/[^a-z0-9]/g, '');
+    }
+
+    function applyStaffLookup(roleKey) {
+      const input = document.getElementById(`team-${roleKey}-lookup`);
+      const codeEl = document.getElementById(`team-${roleKey}-code`);
+      const nameEl = document.getElementById(`team-${roleKey}`);
+      if (!input || !codeEl || !nameEl) return;
+      const query = input.value.trim();
+      const normalized = normalizeStaffSearch(query);
+      // Khi người dùng tự sửa nội dung, không giữ nhầm mã của lựa chọn trước.
+      codeEl.value = '';
+      nameEl.value = query;
+      updateTeamInfo();
+
+      let box = document.getElementById(`team-${roleKey}-suggestions`);
+      if (!box) {
+        box = document.createElement('div');
+        box.id = `team-${roleKey}-suggestions`;
+        box.className = 'hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-56 overflow-y-auto rounded-lg border border-slate-600 bg-slate-900 shadow-2xl';
+        input.parentElement.classList.add('relative');
+        input.insertAdjacentElement('afterend', box);
+      }
+      if (!normalized) {
+        box.classList.add('hidden');
+        input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+
+      const directory = getStaffDirectory();
+      const matches = Object.entries(directory).map(([code, staff]) => {
+        const nc = normalizeStaffSearch(code), nn = normalizeStaffSearch(staff.name);
+        let score = 99;
+        if (nc === normalized || nn === normalized) score = 0;
+        else if (nc.startsWith(normalized) || nn.startsWith(normalized)) score = 1;
+        else if (nc.includes(normalized) || nn.includes(normalized)) score = 2;
+        else {
+          // Tìm gần đúng theo chuỗi con liên tiếp và từng từ trong họ tên.
+          const words = String(query).trim().split(/\s+/).map(normalizeStaffSearch).filter(Boolean);
+          const matchedWords = words.filter(w => nn.includes(w)).length;
+          if (matchedWords) score = 3 + (words.length - matchedWords);
+        }
+        return { code, staff, score };
+      }).filter(x => x.score < 99)
+        .sort((a,b) => a.score-b.score || a.staff.name.localeCompare(b.staff.name, 'vi'))
+        .slice(0, 12);
+
+      box.replaceChildren();
+      matches.forEach(({code, staff}, index) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.dataset.staffCode = code;
+        option.className = 'block w-full text-left px-3 py-2 text-xs text-white hover:bg-sky-700 border-b border-slate-800 last:border-0';
+        if (index === 0) option.classList.add('bg-sky-700');
+        const name = document.createElement('div');
+        name.className = 'font-semibold text-slate-100';
+        name.textContent = staff.name;
+        const detail = document.createElement('div');
+        detail.className = 'text-[10px] text-amber-300 font-mono mt-0.5';
+        detail.textContent = `${code}${staff.role ? ' · ' + staff.role : ''}`;
+        option.append(name, detail);
+        option.addEventListener('pointerdown', e => e.preventDefault());
+        option.addEventListener('click', () => chooseStaffSuggestion(roleKey, code));
+        box.appendChild(option);
+      });
+      box.classList.toggle('hidden', !matches.length);
+      input.setAttribute('aria-expanded', matches.length ? 'true' : 'false');
+    }
+
     function hideStaffSuggestions(roleKey) {
       const box = document.getElementById(`team-${roleKey}-suggestions`);
       if (box) box.classList.add('hidden');
@@ -5548,6 +5625,8 @@ body.light-mode #clinical-history:focus {
       if (!codeEl || !nameEl || !staff) return;
       codeEl.value = code;
       nameEl.value = staff.name;
+      const lookupEl = document.getElementById(`team-${roleKey}-lookup`);
+      if (lookupEl) lookupEl.value = staff.name;
       hideStaffSuggestions(roleKey);
       updateTeamInfo();
     }
@@ -8086,11 +8165,11 @@ function toggleHeaderDetails() {
       if (!Number.isFinite(minuteOffset) || minuteOffset < 0) {
         showToast('Ngày/giờ sự kiện không thể trước thời điểm bắt đầu biểu đồ', 'error'); return;
       }
-      const slotIdx = customTimeStr ? findClosestSlotIndexForDateTime(dateStr, timeStr) : state.activeSlotIndex;
+      const slotIdx = (customTimeStr || customDateStr) ? findClosestSlotIndexForDateTime(dateStr, timeStr) : state.activeSlotIndex;
       const duplicate = state.events.some(ev => String(ev.label || '').trim().toLocaleLowerCase() === String(label).trim().toLocaleLowerCase() &&
         ev.time === timeStr && (ev.date || getSlotDateLabel(ev.slotIndex || 0)) === dateStr);
       if (duplicate) { showToast(`Mốc "${label}" lúc ${timeStr} ngày ${dateStr} đã tồn tại`, 'error'); return; }
-      state.events.push({ id: Date.now() + Math.floor(Math.random() * 1000), label, icon, time: timeStr, date: dateStr, minuteOffset, slotIndex: slotIdx, customTime: Boolean(customTimeStr) });
+      state.events.push({ id: Date.now() + Math.floor(Math.random() * 1000), label, icon, time: timeStr, date: dateStr, minuteOffset, slotIndex: slotIdx, customTime: Boolean(customTimeStr || customDateStr) });
       renderEvents(); calculateDurations(); drawVitalsChart(); saveState();
       showToast(`${icon} Đã gắn mốc "${label}" lúc ${timeStr} ngày ${dateStr}`);
     }
@@ -8107,6 +8186,7 @@ function toggleHeaderDetails() {
       document.getElementById('custom-event-label').value = '';
       document.getElementById('custom-event-icon').value = '🟠';
       document.getElementById('custom-event-time').value = getSlotTimeLabel(state.activeSlotIndex);
+      document.getElementById('custom-event-date').value = getSlotDateLabel(state.activeSlotIndex);
       document.getElementById('custom-event-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('custom-event-label').focus(), 50);
     }
@@ -8128,9 +8208,9 @@ function toggleHeaderDetails() {
       }
       const icon = document.getElementById('custom-event-icon').value || '🟠';
       const timeVal = document.getElementById('custom-event-time').value;
+      const eventDate = document.getElementById('custom-event-date').value || getSlotDateLabel(state.activeSlotIndex);
       const activeTime = getSlotTimeLabel(state.activeSlotIndex);
       const useCustomTime = timeVal && timeVal !== activeTime ? timeVal : null;
-      const eventDate = useCustomTime ? getDateForTimeNearSlot(useCustomTime, state.activeSlotIndex) : getSlotDateLabel(state.activeSlotIndex);
 
       closeCustomEventModal();
       stampEvent(label, icon, useCustomTime, eventDate);
@@ -8914,12 +8994,24 @@ function toggleHeaderDetails() {
       showToast(`⏱️ Bắt đầu truyền ${drug}`);
     }
 
+    function getInfusionTotal(inf) {
+      if (Number.isFinite(Number(inf.total)) && inf.total > 0) return Number(inf.total);
+      if (!inf.endTime || !inf.startTime) return null;
+      const start = new Date(`${inf.startDate || getMedicationRecordDate(inf,'startTime','startDate')}T${inf.startTime}:00`);
+      const end = new Date(`${inf.endDate || getMedicationRecordDate(inf,'endTime','endDate')}T${inf.endTime}:00`);
+      const hours = (end - start) / 3600000;
+      return Number.isFinite(hours) && hours >= 0 ? Number(inf.rate) * hours : null;
+    }
+
     function stopInfusion(id) {
       const inf = state.infusions.find(i => i.id === id);
       if (inf) {
         inf.active = false;
         inf.endTime = getSlotTimeLabel(state.activeSlotIndex);
         inf.endDate = getSlotDateLabel(state.activeSlotIndex);
+        inf.total = null;
+        const total = getInfusionTotal(inf);
+        if (total !== null) inf.total = Number(total.toFixed(2));
         renderInfusions();
         saveState();
         showToast(`Đã dừng truyền ${inf.drug} lúc ${inf.endTime}`);
@@ -8939,6 +9031,8 @@ function toggleHeaderDetails() {
       const newRate = parseFloat(document.getElementById(`edit-inf-rate-${id}`)?.value);
       const newStart = (document.getElementById(`edit-inf-start-${id}`)?.value || '').trim();
       const newEndRaw = (document.getElementById(`edit-inf-end-${id}`)?.value || '').trim();
+      const newStartDate = (document.getElementById(`edit-inf-start-date-${id}`)?.value || '').trim();
+      const newEndDate = (document.getElementById(`edit-inf-end-date-${id}`)?.value || '').trim();
       const isActive = document.getElementById(`edit-inf-active-${id}`)?.value === 'true';
 
       if (!newDrug) {
@@ -8952,16 +9046,18 @@ function toggleHeaderDetails() {
 
       inf.drug = newDrug;
       inf.rate = newRate;
+      inf.total = null;
       if (newStart) {
-        if (newStart !== inf.startTime || !inf.startDate) inf.startDate = getDateForTimeNearSlot(newStart, state.activeSlotIndex);
-        inf.startTime = newStart;
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(newStart) || !/^\d{4}-\d{2}-\d{2}$/.test(newStartDate)) { showToast('Ngày/giờ bắt đầu không hợp lệ', 'error'); return; }
+        inf.startTime = newStart; inf.startDate = newStartDate;
       }
       inf.active = isActive;
       if (isActive) { inf.endTime = null; inf.endDate = null; }
       else {
         const finalEnd = newEndRaw || inf.endTime || getSlotTimeLabel(state.activeSlotIndex);
-        if (finalEnd !== inf.endTime || !inf.endDate) inf.endDate = getDateForTimeNearSlot(finalEnd, state.activeSlotIndex);
-        inf.endTime = finalEnd;
+        const finalEndDate = newEndDate || inf.endDate || getSlotDateLabel(state.activeSlotIndex);
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(finalEnd) || !/^\d{4}-\d{2}-\d{2}$/.test(finalEndDate)) { showToast('Ngày/giờ dừng không hợp lệ', 'error'); return; }
+        inf.endTime = finalEnd; inf.endDate = finalEndDate;
       }
 
       editingInfusionId = null;
@@ -9000,7 +9096,7 @@ function toggleHeaderDetails() {
       container.innerHTML = chronologicalInfusions.map(inf => {
         if (editingInfusionId === inf.id) {
           return `
-            <div class="bg-slate-900 border border-amber-400/60 rounded-xl p-2.5 space-y-2 shadow-lg">
+            <div class="infusion-edit-card bg-slate-900 border border-amber-400/60 rounded-xl p-2.5 space-y-2 shadow-lg">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div class="sm:col-span-2">
                   <label class="block text-[10px] text-slate-400 mb-0.5">Tên thuốc & đơn vị</label>
@@ -9013,19 +9109,23 @@ function toggleHeaderDetails() {
                     class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-xs font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
                 </div>
               </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[10px] text-slate-400 mb-0.5">Giờ bắt đầu</label>
-                  <input id="edit-inf-start-${inf.id}" type="text" placeholder="08:05" value="${escapeHtmlAttr(inf.startTime || '')}"
-                    class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-mono text-white focus:border-amber-400 focus:outline-none" />
+              <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(82px,.72fr)] gap-1.5">
+                <div class="min-w-0">
+                  <label class="block text-[9px] text-slate-400 mb-0.5">Bắt đầu · ngày / giờ</label>
+                  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,.78fr)] gap-1">
+                    <input id="edit-inf-start-date-${inf.id}" type="date" value="${escapeHtmlAttr(inf.startDate || getMedicationRecordDate(inf,'startTime','startDate'))}" class="min-w-0 w-full bg-slate-800 border border-slate-600 rounded-lg px-1 py-1 text-[10px] text-white" />
+                    <input id="edit-inf-start-${inf.id}" type="time" value="${escapeHtmlAttr(inf.startTime || '')}" class="min-w-0 w-full bg-slate-800 border border-slate-600 rounded-lg px-1 py-1 text-[10px] font-mono text-white" />
+                  </div>
                 </div>
-                <div>
-                  <label class="block text-[10px] text-slate-400 mb-0.5">Giờ dừng</label>
-                  <input id="edit-inf-end-${inf.id}" type="text" placeholder="--:--" value="${escapeHtmlAttr(inf.endTime || '')}"
-                    class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-mono text-white focus:border-amber-400 focus:outline-none" />
+                <div class="min-w-0">
+                  <label class="block text-[9px] text-slate-400 mb-0.5">Dừng · ngày / giờ</label>
+                  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,.78fr)] gap-1">
+                    <input id="edit-inf-end-date-${inf.id}" type="date" value="${escapeHtmlAttr(inf.endDate || getMedicationRecordDate(inf,'endTime','endDate'))}" class="min-w-0 w-full bg-slate-800 border border-slate-600 rounded-lg px-1 py-1 text-[10px] text-white" />
+                    <input id="edit-inf-end-${inf.id}" type="time" value="${escapeHtmlAttr(inf.endTime || '')}" class="min-w-0 w-full bg-slate-800 border border-slate-600 rounded-lg px-1 py-1 text-[10px] font-mono text-white" />
+                  </div>
                 </div>
-                <div>
-                  <label class="block text-[10px] text-slate-400 mb-0.5">Trạng thái</label>
+                <div class="min-w-0">
+                  <label class="block text-[9px] text-slate-400 mb-0.5">Trạng thái</label>
                   <select id="edit-inf-active-${inf.id}"
                     class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none">
                     <option value="true" ${inf.active ? 'selected' : ''}>Đang chạy</option>
@@ -9050,10 +9150,10 @@ function toggleHeaderDetails() {
         return `
           <div class="bg-slate-800/90 border ${inf.active ? 'border-emerald-500/50' : 'border-slate-700'} rounded-xl p-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="font-bold text-white truncate">${escapeHtmlAttr(inf.drug)}</div>
+              <div class="font-bold text-white truncate">${escapeHtmlAttr(inf.drug)}${!inf.active && getInfusionTotal(inf)!==null ? ` <span class="text-emerald-300 font-semibold text-[10px]">Tổng: ${Number(getInfusionTotal(inf).toFixed(2))}</span>` : ''}</div>
               <div class="text-[11px] font-mono text-slate-300 mt-0.5">
-                Mức: <strong class="text-amber-300">${inf.rate}</strong> | Bắt đầu: <button type="button" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.startTime || '')}','${escapeHtmlAttr(inf.startDate || getMedicationRecordDate(inf,'startTime','startDate'))}')" class="infusion-time-value text-sky-300 underline">${escapeHtmlAttr(inf.startTime || '--:--')}</button> <button type="button" onclick="editInfusionTime(${inf.id}, 'start')" class="infusion-time-edit text-amber-300" title="Sửa giờ bắt đầu"><svg class="svg-ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button>
-                ${inf.endTime ? ` → Dừng: <button type="button" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.endTime)}','${escapeHtmlAttr(inf.endDate || getMedicationRecordDate(inf,'endTime','endDate'))}')" class="infusion-time-value text-sky-300 underline">${escapeHtmlAttr(inf.endTime)}</button> <button type="button" onclick="editInfusionTime(${inf.id}, 'end')" class="infusion-time-edit text-amber-300" title="Sửa giờ dừng"><svg class="svg-ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button>` : ''}
+                Mức: <strong class="text-amber-300">${inf.rate}</strong> | Bắt đầu: <button type="button" title="Ngày ${escapeHtmlAttr(inf.startDate || getMedicationRecordDate(inf,'startTime','startDate'))}" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.startTime || '')}','${escapeHtmlAttr(inf.startDate || getMedicationRecordDate(inf,'startTime','startDate'))}')" class="infusion-time-value text-sky-300 underline">${escapeHtmlAttr(inf.startTime || '--:--')}</button>
+                ${inf.endTime ? ` → Dừng: <button type="button" title="Ngày ${escapeHtmlAttr(inf.endDate || getMedicationRecordDate(inf,'endTime','endDate'))}" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.endTime)}','${escapeHtmlAttr(inf.endDate || getMedicationRecordDate(inf,'endTime','endDate'))}')" class="infusion-time-value text-sky-300 underline">${escapeHtmlAttr(inf.endTime)}</button>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -9177,10 +9277,15 @@ function toggleHeaderDetails() {
 
     async function editFluidInVolume(id) {
       const item=state.fluidsIn.find(x=>x.id===id);if(!item)return;
-      const result=await openUniversalModal({title:`Sửa thể tích ${item.name}`,fields:[{name:'volume',label:'Thể tích (mL)',type:'number',step:'1',min:'1',value:item.volume,quick:[{label:'100 mL',value:100},{label:'250 mL',value:250},{label:'500 mL',value:500},{label:'1000 mL',value:1000}]}]});
-      if(result===null)return;const value=Number(result.volume);
+      const result=await openUniversalModal({title:`Sửa dịch vào · ${item.name}`,message:'Cập nhật đồng thời thể tích và thời điểm ghi nhận.',fields:[
+        {name:'volume',label:'Thể tích (mL)',type:'number',step:'1',min:'1',value:item.volume,quick:[{label:'100 mL',value:100},{label:'250 mL',value:250},{label:'500 mL',value:500},{label:'1000 mL',value:1000}]},
+        {name:'date',label:'Ngày ghi nhận',type:'date',value:getMedicationRecordDate(item,'time','date')},
+        {name:'time',label:'Giờ ghi nhận',type:'time',value:item.time||''}
+      ]});
+      if(result===null)return;const value=Number(result.volume),time=String(result.time||'').trim(),date=String(result.date||'').trim();
       if(!Number.isFinite(value)||value<=0){showToast('Thể tích nhập không hợp lệ','error');return;}
-      item.volume=value;renderFluids();saveState();showToast('Đã cập nhật thể tích dịch');
+      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!/^\d{4}-\d{2}-\d{2}$/.test(date)){showToast('Ngày hoặc giờ ghi nhận không hợp lệ','error');return;}
+      item.volume=value;item.date=date;item.time=time;renderFluids();renderMedicationTimeline();saveState();jumpToMedicationTime(item.time,item.date);showToast('Đã cập nhật dịch và thời điểm ghi nhận');
     }
 
     function removeFluidIn(id) {
@@ -9229,7 +9334,7 @@ function toggleHeaderDetails() {
             <button onclick="adjustOutput('urine', -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold">-50</button>
             <button onclick="adjustOutput('urine', 50)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+50</button>
             <button onclick="adjustOutput('urine', 100)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+100</button>
-            <button onclick="adjustOutput('urine', 200)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+200</button>
+            <button onclick="adjustOutput('urine', 250)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+250</button>
           </div>
         </div>
       `;
@@ -10256,6 +10361,7 @@ function toggleHeaderDetails() {
       document.getElementById('team-anes2').value = tm.anes2 || '';
       document.getElementById('team-tech1').value = tm.tech1 || '';
       ['surg1','surg2','surg3','anes1','anes2','tech1'].forEach(k => { const el = document.getElementById(`team-${k}-code`); if (el) el.value = tm.codes?.[k] || ''; });
+      ['surg1','surg2','surg3','anes1','anes2','tech1'].forEach(k => { const el = document.getElementById(`team-${k}-lookup`); if (el) el.value = tm[k] || ''; });
 
       const v = state.ventilator || {};
       document.getElementById('vent-vt').value = v.vt || '';
@@ -10851,6 +10957,9 @@ function toggleHeaderDetails() {
 
       const enhance = root => {
         root.querySelectorAll('input[type="number"]').forEach(input => {
+          // Máu mất và nước tiểu dùng nút tăng/giảm nhanh cùng ô nhập số,
+          // không tạo thêm núm kéo range bên dưới ô nhập.
+          if (input.id === 'out-blood-input' || input.id === 'out-urine-input') return;
           if (input.dataset.medRangeReady === 'true') return;
           // Các ô chưa gắn vào DOM hoàn chỉnh hoặc đang ẩn sẽ được xử lý ở lần observer tiếp theo.
           if (!input.isConnected) return;
@@ -11876,6 +11985,107 @@ body.chart-quick-actions-open #app-workspace > header {
 }
 body.chart-quick-actions-open #chart-quick-actions {
   z-index:2147483000 !important;
+}
+
+    /* Mốc sự kiện: bỏ hoàn toàn viền màu, giữ nhãn gọn và rõ ở cả hai giao diện. */
+    #app-workspace button[onclick^="stampEvent("],
+    #app-workspace button[onclick="openCustomEventModal()"],
+    #app-workspace #events-list > span {
+      border-color:transparent !important;
+      box-shadow:none !important;
+    }
+    .custom-event-time-row > div { min-width:0 !important; }
+    #custom-event-modal #custom-event-icon,
+    #custom-event-modal #custom-event-time,
+    #custom-event-modal #custom-event-date {
+      width:100%; min-width:0; box-sizing:border-box;
+    }
+    @media (max-width:380px) {
+      #custom-event-modal .custom-event-time-row { gap:5px !important; }
+      #custom-event-modal .custom-event-time-row label { font-size:10px !important; }
+      #custom-event-modal #custom-event-icon,
+      #custom-event-modal #custom-event-time,
+      #custom-event-modal #custom-event-date {
+        padding-left:4px !important; padding-right:4px !important; font-size:11px !important;
+      }
+    }
+</style>
+
+
+<style id="unified-bolus-infusion-fluid-cards">
+/* Đồng bộ thẻ Bơm tiêm điện và Dịch xuất/nhập theo phong cách thẻ Thuốc Bolus. */
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card),
+#section-meds-fluids #fluid-in-list > div,
+#section-meds-fluids #fluid-out-grid > div {
+  box-sizing:border-box !important;
+  border:1px solid #dbe4ee !important;
+  border-radius:12px !important;
+  background:linear-gradient(145deg,#ffffff 0%,#f8fbff 100%) !important;
+  color:#263445 !important;
+  box-shadow:0 3px 9px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.92) !important;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease !important;
+}
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card):hover,
+#section-meds-fluids #fluid-in-list > div:hover,
+#section-meds-fluids #fluid-out-grid > div:hover {
+  transform:translateY(-1px);
+  border-color:#b8cbdc !important;
+  box-shadow:0 5px 13px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card):active,
+#section-meds-fluids #fluid-in-list > div:active,
+#section-meds-fluids #fluid-out-grid > div:active {
+  transform:scale(.992);
+}
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .font-bold,
+#section-meds-fluids #fluid-in-list > div strong,
+#section-meds-fluids #fluid-out-grid > div strong { color:#263445 !important; }
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .text-slate-300,
+#section-meds-fluids #fluid-in-list > div small,
+#section-meds-fluids #fluid-out-grid > div label { color:#64748b !important; }
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .text-sky-300,
+#section-meds-fluids #fluid-in-list > div .text-sky-300 { color:#0284c7 !important; }
+#section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .text-amber-300 { color:#b45309 !important; }
+body:not(.light-mode) #section-meds-fluids #infusion-list > div:not(.infusion-edit-card),
+body:not(.light-mode) #section-meds-fluids #fluid-in-list > div,
+body:not(.light-mode) #section-meds-fluids #fluid-out-grid > div {
+  background:linear-gradient(145deg,#1e293b 0%,#172334 100%) !important;
+  border-color:#334155 !important;
+  color:#e2e8f0 !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+body:not(.light-mode) #section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .font-bold,
+body:not(.light-mode) #section-meds-fluids #fluid-in-list > div strong,
+body:not(.light-mode) #section-meds-fluids #fluid-out-grid > div strong { color:#f8fafc !important; }
+body:not(.light-mode) #section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .text-slate-300,
+body:not(.light-mode) #section-meds-fluids #fluid-in-list > div small,
+body:not(.light-mode) #section-meds-fluids #fluid-out-grid > div label { color:#aab8ca !important; }
+body:not(.light-mode) #section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .text-sky-300,
+body:not(.light-mode) #section-meds-fluids #fluid-in-list > div .text-sky-300 { color:#7dd3fc !important; }
+body:not(.light-mode) #section-meds-fluids #infusion-list > div:not(.infusion-edit-card) .text-amber-300 { color:#fcd34d !important; }
+body:not(.light-mode) #section-meds-fluids #infusion-list > div:not(.infusion-edit-card):hover,
+body:not(.light-mode) #section-meds-fluids #fluid-in-list > div:hover,
+body:not(.light-mode) #section-meds-fluids #fluid-out-grid > div:hover {
+  border-color:#547083 !important;
+  box-shadow:0 5px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+#section-meds-fluids #fluid-in-list > div { padding:7px 9px !important; gap:8px !important; }
+#section-meds-fluids #fluid-out-grid > div { padding:9px !important; }
+#section-meds-fluids #fluid-out-grid > div input {
+  background:#f8fafc !important; color:#263445 !important; border-color:#cbd5e1 !important;
+}
+body:not(.light-mode) #section-meds-fluids #fluid-out-grid > div input {
+  background:#0f172a !important; color:#f8fafc !important; border-color:#475569 !important;
+}
+@media (hover:none) {
+  #section-meds-fluids #infusion-list > div:not(.infusion-edit-card):active,
+  #section-meds-fluids #fluid-in-list > div:active,
+  #section-meds-fluids #fluid-out-grid > div:active { filter:brightness(1.04); }
+}
+@media (max-width:600px) {
+  #section-meds-fluids #infusion-list > div:not(.infusion-edit-card) { padding:8px !important; gap:7px !important; }
+  #section-meds-fluids #fluid-in-list > div { padding:6px 7px !important; }
+  #section-meds-fluids #fluid-out-grid > div { padding:8px !important; }
 }
 </style>
 
