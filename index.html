@@ -12220,17 +12220,5 @@ body.light-mode #app-workspace #events-list > span[role="button"] button { color
 @media print { body.light-mode #app-workspace #events-list > span[role="button"] { box-shadow:none !important; } }
 </style>
 
-
-<style id="iphone-input-zoom-fix">
-/* iOS Safari tự phóng to khi focus trường nhập có cỡ chữ dưới 16px.
-   Độ ưu tiên cao để ghi đè cả các CSS modal/ô nhập có selector #id;
-   chỉ áp dụng trên màn hình nhỏ và vẫn cho phép pinch-zoom thủ công. */
-@media screen and (max-width: 767px) {
-  html body :is(#ios-input-zoom-guard-a, #ios-input-zoom-guard-b, input, select, textarea, [contenteditable="true"]) {
-    font-size:16px !important;
-  }
-}
-</style>
-
 </body>
 </html>
