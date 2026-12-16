@@ -7584,6 +7584,7 @@ function toggleHeaderDetails() {
       const modal = document.getElementById('chart-quick-actions');
       modal.dataset.spaceArmed = 'false';
       modal.classList.remove('hidden');
+      document.body.classList.add('chart-quick-actions-open');
       requestAnimationFrame(() => modal.querySelector('.grid button:not([disabled])')?.focus({ preventScroll: true }));
     }
     function focusChartNavigation() {
@@ -7593,6 +7594,7 @@ function toggleHeaderDetails() {
     function closeChartQuickActions(returnToChart = true) {
       const modal = document.getElementById('chart-quick-actions');
       if (modal) { modal.classList.add('hidden'); modal.dataset.spaceArmed = 'false'; }
+      document.body.classList.remove('chart-quick-actions-open');
       restoreQuickActionsHome();
       if (returnToChart) requestAnimationFrame(focusChartNavigation);
     }
@@ -9050,8 +9052,8 @@ function toggleHeaderDetails() {
             <div class="min-w-0">
               <div class="font-bold text-white truncate">${escapeHtmlAttr(inf.drug)}</div>
               <div class="text-[11px] font-mono text-slate-300 mt-0.5">
-                Mức: <strong class="text-amber-300">${inf.rate}</strong> | Bắt đầu: <button type="button" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.startTime || '')}','${escapeHtmlAttr(inf.startDate || getMedicationRecordDate(inf,'startTime','startDate'))}')" class="text-sky-300 underline">${escapeHtmlAttr(inf.startTime || '--:--')}</button> <button type="button" onclick="editInfusionTime(${inf.id}, 'start')" class="text-amber-300" title="Sửa giờ bắt đầu"><svg class="svg-ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button>
-                ${inf.endTime ? ` → Dừng: <button type="button" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.endTime)}','${escapeHtmlAttr(inf.endDate || getMedicationRecordDate(inf,'endTime','endDate'))}')" class="text-sky-300 underline">${escapeHtmlAttr(inf.endTime)}</button> <button type="button" onclick="editInfusionTime(${inf.id}, 'end')" class="text-amber-300" title="Sửa giờ dừng"><svg class="svg-ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button>` : ''}
+                Mức: <strong class="text-amber-300">${inf.rate}</strong> | Bắt đầu: <button type="button" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.startTime || '')}','${escapeHtmlAttr(inf.startDate || getMedicationRecordDate(inf,'startTime','startDate'))}')" class="infusion-time-value text-sky-300 underline">${escapeHtmlAttr(inf.startTime || '--:--')}</button> <button type="button" onclick="editInfusionTime(${inf.id}, 'start')" class="infusion-time-edit text-amber-300" title="Sửa giờ bắt đầu"><svg class="svg-ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button>
+                ${inf.endTime ? ` → Dừng: <button type="button" onclick="jumpToMedicationTime('${escapeHtmlAttr(inf.endTime)}','${escapeHtmlAttr(inf.endDate || getMedicationRecordDate(inf,'endTime','endDate'))}')" class="infusion-time-value text-sky-300 underline">${escapeHtmlAttr(inf.endTime)}</button> <button type="button" onclick="editInfusionTime(${inf.id}, 'end')" class="infusion-time-edit text-amber-300" title="Sửa giờ dừng"><svg class="svg-ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -9060,11 +9062,11 @@ function toggleHeaderDetails() {
                 : `<span class="text-[11px] text-slate-400 font-semibold px-2 py-1 bg-slate-900 rounded-lg">Đã dừng</span>`
               }
               <button onclick="toggleEditInfusion(${inf.id})" title="Chỉnh sửa bơm tiêm điện"
-                class="bg-slate-700 hover:bg-amber-500/25 border border-slate-600 hover:border-amber-400/50 text-amber-300 font-bold px-2 py-1.5 rounded-lg text-[11px] transition">
+                class="infusion-action-btn bg-slate-700 hover:bg-amber-500/25 text-amber-300 font-bold px-2 py-1.5 rounded-lg text-[11px] transition">
                 ✎
               </button>
               <button onclick="deleteInfusion(${inf.id})" title="Xóa bơm tiêm điện"
-                class="bg-slate-700 hover:bg-rose-600 border border-slate-600 hover:border-rose-500 text-rose-300 hover:text-white font-bold px-2 py-1.5 rounded-lg text-[11px] transition">
+                class="infusion-action-btn bg-slate-700 hover:bg-rose-600 text-rose-300 hover:text-white font-bold px-2 py-1.5 rounded-lg text-[11px] transition">
                 <svg class="svg-ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2m-9 0 1 15h8l1-15M10 10v7m4-7v7"/></svg>
               </button>
             </div>
@@ -11474,5 +11476,408 @@ body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-heading {
       background-image: none !important;
     }
 </style>
-\n</body>
+\n
+
+<style id="quick-actions-and-flat-time-controls">
+/* Giờ thực hiện và các thao tác sửa/xóa: bỏ viền sáng và bóng nổi không cần thiết. */
+#bolus-summary-list .bolus-time-item,
+#bolus-summary-list .bolus-time-clock,
+#bolus-summary-list .bolus-time-actions button,
+#fluid-in-list > div,
+#fluid-in-list > div button,
+#fluid-out-list > div,
+#fluid-out-list > div button,
+#events-list > span,
+#events-list > span button {
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+#bolus-summary-list .bolus-time-item {
+  border:0 !important;
+  background:transparent !important;
+}
+#bolus-summary-list .bolus-time-actions button,
+#fluid-in-list > div button,
+#fluid-out-list > div button,
+#events-list > span button {
+  border:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  padding:0 2px !important;
+  min-height:0 !important;
+  border-radius:4px !important;
+}
+#bolus-summary-list .bolus-time-actions button:hover,
+#fluid-in-list > div button:hover,
+#fluid-out-list > div button:hover,
+#events-list > span button:hover {
+  box-shadow:none !important;
+  filter:brightness(1.12);
+  transform:none !important;
+}
+
+/* Hộp thoại thao tác nhanh: nền màu pastel, viền trắng, bóng nhẹ và hover rõ ràng. */
+#chart-quick-actions > div {
+  background:linear-gradient(135deg,#eaf5ff 0%,#eafaf7 54%,#fff7e8 100%) !important;
+  color:#1e293b !important;
+  border:2px solid #fff !important;
+  box-shadow:0 8px 24px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transition:box-shadow .18s ease,transform .18s ease;
+}
+#chart-quick-actions section {
+  background:rgba(255,255,255,.62) !important;
+  border:1px solid #fff !important;
+  box-shadow:0 2px 7px rgba(51,65,85,.045) !important;
+}
+#chart-quick-actions button {
+  border:1px solid rgba(255,255,255,.98) !important;
+  box-shadow:0 2px 6px rgba(15,23,42,.07) !important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease,filter .16s ease;
+}
+#chart-quick-actions button:hover {
+  filter:brightness(1.035);
+  box-shadow:0 4px 10px rgba(15,23,42,.12) !important;
+  transform:translateY(-1px);
+}
+#chart-quick-actions button:active {
+  transform:scale(.98);
+  box-shadow:0 1px 3px rgba(15,23,42,.08) !important;
+}
+#chart-quick-actions h3 { color:#1e293b !important; }
+#chart-quick-actions p { color:#475569 !important; }
+#chart-quick-actions section:nth-of-type(1) { background:linear-gradient(120deg,#ecfdf5,#f0fdfa) !important; }
+#chart-quick-actions section:nth-of-type(2) { background:linear-gradient(120deg,#eff6ff,#f0f9ff) !important; }
+#chart-quick-actions section:nth-of-type(3) { background:linear-gradient(120deg,#f5f3ff,#faf5ff) !important; }
+body:not(.light-mode) #chart-quick-actions > div {
+  background:linear-gradient(135deg,#172b3c 0%,#173b3b 55%,#3b3020 100%) !important;
+  color:#f8fafc !important;
+  border:2px solid #fff !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+body:not(.light-mode) #chart-quick-actions section {
+  background:rgba(255,255,255,.055) !important;
+  border-color:rgba(255,255,255,.88) !important;
+  box-shadow:0 2px 7px rgba(0,0,0,.12) !important;
+}
+body:not(.light-mode) #chart-quick-actions h3 { color:#f8fafc !important; }
+body:not(.light-mode) #chart-quick-actions p { color:#cbd5e1 !important; }
+body:not(.light-mode) #chart-quick-actions button {
+  border-color:rgba(255,255,255,.9) !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.18) !important;
+}
+body:not(.light-mode) #chart-quick-actions button:hover {
+  background-color:rgba(255,255,255,.13) !important;
+  box-shadow:0 4px 11px rgba(0,0,0,.24) !important;
+}
+@media (hover:none) {
+  #chart-quick-actions button:active { filter:brightness(1.08); }
+}
+/* iPhone/iPad: khi hộp thao tác nhanh mở, ẩn header để tăng không gian hiển thị. */
+@media screen and (max-width:1024px) and (pointer:coarse) {
+  body.chart-quick-actions-open #app-workspace > header {
+    display:none !important;
+  }
+  body.chart-quick-actions-open #chart-quick-actions {
+    z-index:2147483000 !important;
+  }
+}
+</style>
+
+
+<style id="final-infusion-and-quick-action-overrides">
+/* Danh sách bơm tiêm điện: bỏ viền sáng/bóng ở giờ thực hiện và nút sửa/xóa. */
+#infusion-list .infusion-time-value,
+#infusion-list .infusion-time-edit,
+#infusion-list .infusion-action-btn {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+#infusion-list .infusion-time-value {
+  background:transparent !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+#infusion-list .infusion-time-edit,
+#infusion-list .infusion-action-btn {
+  background:transparent !important;
+  padding:2px 4px !important;
+  border-radius:6px !important;
+  min-height:0 !important;
+}
+#infusion-list .infusion-time-edit:hover,
+#infusion-list .infusion-action-btn:hover,
+#infusion-list .infusion-time-edit:active,
+#infusion-list .infusion-action-btn:active {
+  box-shadow:none !important;
+  border:0 !important;
+  transform:none !important;
+  filter:brightness(1.12);
+}
+
+/* Hộp thao tác nhanh: màu nền nhìn thấy rõ ở cả hộp nhóm và từng nút. */
+body.light-mode #chart-quick-actions > div {
+  background:linear-gradient(135deg,#e8f3ff 0%,#e8faf4 52%,#fff3df 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 8px 24px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+body.light-mode #chart-quick-actions > div > div > button {
+  background:linear-gradient(145deg,#fff 0%,#f2f7fb 100%) !important;
+  border:1px solid #fff !important;
+  box-shadow:0 2px 7px rgba(15,23,42,.10) !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(1) {
+  background:linear-gradient(120deg,#dff8ed 0%,#effcf6 100%) !important;
+  border:1.5px solid #75d9b9 !important;
+  box-shadow:0 2px 8px rgba(16,185,129,.08) !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(2) {
+  background:linear-gradient(120deg,#e4f3ff 0%,#f2f9ff 100%) !important;
+  border:1.5px solid #83cfee !important;
+  box-shadow:0 2px 8px rgba(14,165,233,.08) !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(3) {
+  background:linear-gradient(120deg,#e3faf7 0%,#f1fcfa 100%) !important;
+  border:1.5px solid #69d9c8 !important;
+  box-shadow:0 2px 8px rgba(20,184,166,.08) !important;
+}
+body.light-mode #chart-quick-actions section button {
+  background:rgba(255,255,255,.88) !important;
+  border:1.5px solid currentColor !important;
+  box-shadow:0 2px 6px rgba(15,23,42,.07) !important;
+}
+body.light-mode #chart-quick-actions section button:hover {
+  background:#fff !important;
+  box-shadow:0 5px 12px rgba(15,23,42,.15) !important;
+  transform:translateY(-2px);
+  filter:saturate(1.08);
+}
+body:not(.light-mode) #chart-quick-actions > div {
+  background:linear-gradient(135deg,#142b3e 0%,#123b38 52%,#40321d 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 8px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+body:not(.light-mode) #chart-quick-actions section:nth-child(1) {
+  background:linear-gradient(120deg,rgba(16,185,129,.20),rgba(20,184,166,.10)) !important;
+  border:1.5px solid #6ee7b7 !important;
+}
+body:not(.light-mode) #chart-quick-actions section:nth-child(2) {
+  background:linear-gradient(120deg,rgba(14,165,233,.20),rgba(56,189,248,.10)) !important;
+  border:1.5px solid #7dd3fc !important;
+}
+body:not(.light-mode) #chart-quick-actions section:nth-child(3) {
+  background:linear-gradient(120deg,rgba(20,184,166,.20),rgba(45,212,191,.10)) !important;
+  border:1.5px solid #5eead4 !important;
+}
+#chart-quick-actions section button {
+  transition:background .16s ease,box-shadow .16s ease,transform .16s ease,filter .16s ease !important;
+}
+body:not(.light-mode) #chart-quick-actions section button:hover {
+  background:rgba(255,255,255,.14) !important;
+  box-shadow:0 5px 13px rgba(0,0,0,.24) !important;
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+#chart-quick-actions section button:active {
+  transform:scale(.98) !important;
+}
+@media screen and (max-width:1024px) {
+  body.chart-quick-actions-open #app-workspace > header {
+    display:none !important;
+  }
+  body.chart-quick-actions-open #chart-quick-actions {
+    z-index:2147483000 !important;
+  }
+}
+</style>
+
+
+<style id="quick-dialog-each-control-skin">
+/* Áp dụng giao diện riêng cho TỪNG nút và từng nhóm trong hộp thoại thao tác nhanh. */
+#chart-quick-actions > div {
+  overflow:hidden;
+  background:linear-gradient(145deg,#f8fbff 0%,#f1fbf8 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 10px 28px rgba(15,23,42,.17),inset 0 1px 0 #fff !important;
+}
+#chart-quick-actions > div > div:first-child {
+  padding:2px 1px 10px;
+}
+#chart-quick-actions > div > div:first-child > button {
+  width:40px !important;
+  height:40px !important;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#fff,#edf3f8) !important;
+  border:1px solid #fff !important;
+  border-radius:12px !important;
+  color:#475569 !important;
+  box-shadow:0 2px 8px rgba(15,23,42,.12) !important;
+  transition:all .16s ease !important;
+}
+#chart-quick-actions > div > div:first-child > button:hover {
+  background:#fff !important;
+  box-shadow:0 5px 12px rgba(15,23,42,.16) !important;
+  transform:translateY(-1px);
+}
+#chart-quick-actions > div > div.grid > section {
+  padding:10px !important;
+  border-width:1.5px !important;
+  border-radius:16px !important;
+  box-shadow:0 2px 8px rgba(15,23,42,.055),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#chart-quick-actions > div > div.grid > section > div:first-child {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:9px !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+}
+#chart-quick-actions > div > div.grid > section button {
+  min-height:44px;
+  border:1.5px solid #fff !important;
+  border-radius:12px !important;
+  box-shadow:0 2px 7px rgba(15,23,42,.085),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  font-weight:750 !important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,background .16s ease !important;
+}
+#chart-quick-actions > div > div.grid > section button:hover {
+  transform:translateY(-2px) !important;
+  box-shadow:0 5px 12px rgba(15,23,42,.14),inset 0 1px 0 #fff !important;
+  filter:saturate(1.12) brightness(1.025);
+}
+#chart-quick-actions > div > div.grid > section button:active {
+  transform:scale(.98) !important;
+  box-shadow:0 1px 3px rgba(15,23,42,.10) !important;
+}
+/* Mỗi lựa chọn thuốc có màu nền riêng nhưng đồng bộ dạng thẻ pastel. */
+body.light-mode #chart-quick-actions button[onclick^="quickSelectDrug('fentanyl')"] {
+  color:#12618b !important; background:linear-gradient(145deg,#e2f4ff,#f4fbff) !important; border-color:#fff !important;
+}
+body.light-mode #chart-quick-actions button[onclick^="quickSelectDrug('propofol')"] {
+  color:#94600b !important; background:linear-gradient(145deg,#fff2c9,#fffaf0) !important; border-color:#fff !important;
+}
+body.light-mode #chart-quick-actions button[onclick^="quickSelectDrug('rocuronium')"] {
+  color:#ad234c !important; background:linear-gradient(145deg,#ffe5ed,#fff5f7) !important; border-color:#fff !important;
+}
+body.light-mode #chart-quick-actions button[onclick^="runChartQuickAction('other-drugs')"] {
+  color:#475569 !important; background:linear-gradient(145deg,#edf1f6,#fff) !important;
+}
+/* Các thao tác sinh hiệu */
+body.light-mode #chart-quick-actions button[onclick="quickKeepPreviousVitals()"] {
+  color:#12618b !important; background:linear-gradient(145deg,#dff2ff,#f2faff) !important;
+}
+body.light-mode #chart-quick-actions button[onclick="runChartQuickAction('vitals')"] {
+  color:#334155 !important; background:linear-gradient(145deg,#f0f4f8,#fff) !important;
+}
+body.light-mode #chart-quick-actions button[onclick="clearCurrentSlotVitals()"] {
+  color:#b4234d !important; background:linear-gradient(145deg,#ffe5ec,#fff4f6) !important;
+}
+/* Các thao tác máy thở */
+body.light-mode #chart-quick-actions button[onclick="quickInheritVent()"] {
+  color:#08796f !important; background:linear-gradient(145deg,#dcf8f2,#f1fcf9) !important;
+}
+body.light-mode #chart-quick-actions button[onclick="runChartQuickAction('vent')"] {
+  color:#334155 !important; background:linear-gradient(145deg,#f0f4f8,#fff) !important;
+}
+body.light-mode #chart-quick-actions button[onclick="clearCurrentSlotVent()"] {
+  color:#b4234d !important; background:linear-gradient(145deg,#ffe5ec,#fff4f6) !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(1) {
+  background:linear-gradient(135deg,#e5f9f0,#f5fffa) !important; border-color:#8adfc1 !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(2) {
+  background:linear-gradient(135deg,#e8f5ff,#f6fbff) !important; border-color:#91d5f1 !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(3) {
+  background:linear-gradient(135deg,#e4faf6,#f5fffc) !important; border-color:#83dfd1 !important;
+}
+body.light-mode #chart-quick-actions section:nth-child(1) > div:first-child { color:#08795e !important; }
+body.light-mode #chart-quick-actions section:nth-child(2) > div:first-child { color:#126b9b !important; }
+body.light-mode #chart-quick-actions section:nth-child(3) > div:first-child { color:#08796f !important; }
+
+/* Dark mode: vẫn giữ màu phân nhóm, viền sáng rõ và bóng dịu. */
+body:not(.light-mode) #chart-quick-actions > div {
+  background:linear-gradient(145deg,#152b3d 0%,#173a39 100%) !important;
+  border-color:rgba(255,255,255,.92) !important;
+}
+body:not(.light-mode) #chart-quick-actions > div > div.grid > section {
+  box-shadow:0 2px 9px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+body:not(.light-mode) #chart-quick-actions section:nth-child(1) {
+  background:linear-gradient(135deg,rgba(16,185,129,.20),rgba(16,185,129,.07)) !important; border-color:#4fd1a5 !important;
+}
+body:not(.light-mode) #chart-quick-actions section:nth-child(2) {
+  background:linear-gradient(135deg,rgba(14,165,233,.20),rgba(14,165,233,.07)) !important; border-color:#62c6ee !important;
+}
+body:not(.light-mode) #chart-quick-actions section:nth-child(3) {
+  background:linear-gradient(135deg,rgba(20,184,166,.20),rgba(20,184,166,.07)) !important; border-color:#5bd8c8 !important;
+}
+body:not(.light-mode) #chart-quick-actions section button {
+  border-color:rgba(255,255,255,.82) !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+body:not(.light-mode) #chart-quick-actions section button:hover {
+  background-color:rgba(255,255,255,.14) !important;
+  box-shadow:0 5px 13px rgba(0,0,0,.27) !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  #chart-quick-actions button { transition:none !important; }
+}
+</style>
+
+
+<style id="quick-actions-white-border-dark-text-desktop-header">
+/* Hộp thoại thao tác nhanh: đồng bộ toàn bộ viền thành trắng, chữ đậm/tối hơn ở giao diện sáng. */
+body.light-mode #chart-quick-actions > div,
+body.light-mode #chart-quick-actions section,
+body.light-mode #chart-quick-actions section button,
+body.light-mode #chart-quick-actions > div > div:first-child > button {
+  border-color:#fff !important;
+}
+body.light-mode #chart-quick-actions section button {
+  border-width:1.5px !important;
+  color:#263548 !important;
+  font-weight:800 !important;
+}
+body.light-mode #chart-quick-actions button[onclick^="quickSelectDrug('fentanyl')"] { color:#124c70 !important; }
+body.light-mode #chart-quick-actions button[onclick^="quickSelectDrug('propofol')"] { color:#76500b !important; }
+body.light-mode #chart-quick-actions button[onclick^="quickSelectDrug('rocuronium')"] { color:#92213f !important; }
+body.light-mode #chart-quick-actions button[onclick^="runChartQuickAction('other-drugs')"] { color:#334155 !important; }
+body.light-mode #chart-quick-actions button[onclick="quickKeepPreviousVitals()"],
+body.light-mode #chart-quick-actions button[onclick="quickInheritVent()"] { color:#145b69 !important; }
+body.light-mode #chart-quick-actions button[onclick="runChartQuickAction('vitals')"],
+body.light-mode #chart-quick-actions button[onclick="runChartQuickAction('vent')"] { color:#334155 !important; }
+body.light-mode #chart-quick-actions button[onclick="clearCurrentSlotVitals()"],
+body.light-mode #chart-quick-actions button[onclick="clearCurrentSlotVent()"] { color:#9f1239 !important; }
+body.light-mode #chart-quick-actions h3,
+body.light-mode #chart-quick-actions p { color:#263548 !important; }
+
+/* Dark mode: cũng dùng viền trắng đồng nhất, chữ sáng dễ đọc. */
+body:not(.light-mode) #chart-quick-actions > div,
+body:not(.light-mode) #chart-quick-actions section,
+body:not(.light-mode) #chart-quick-actions section button,
+body:not(.light-mode) #chart-quick-actions > div > div:first-child > button {
+  border-color:#fff !important;
+}
+body:not(.light-mode) #chart-quick-actions section button {
+  color:#f1f5f9 !important;
+  font-weight:800 !important;
+}
+body:not(.light-mode) #chart-quick-actions h3 { color:#f8fafc !important; }
+
+/* Ẩn header trên mọi kích thước màn hình khi hộp thoại thao tác nhanh đang mở. */
+body.chart-quick-actions-open #app-workspace > header {
+  display:none !important;
+}
+body.chart-quick-actions-open #chart-quick-actions {
+  z-index:2147483000 !important;
+}
+</style>
+
+</body>
 </html>
