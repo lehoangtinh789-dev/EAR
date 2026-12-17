@@ -10744,14 +10744,9 @@ function toggleHeaderDetails() {
       });
     }, true);
 
-    // Đóng menu chọn nhanh khi chạm/click ra ngoài menu đang mở.
-    // Dùng pointerdown để phản hồi đồng nhất trên chuột, cảm ứng và bút.
-    document.addEventListener('pointerdown', (event) => {
-      const openedMenus = document.querySelectorAll('details.vital-quick-select[open]');
-      openedMenus.forEach(menu => {
-        if (!menu.contains(event.target)) menu.open = false;
-      });
-    }, true);
+    // Đóng menu chọn nhanh khi chạm ra ngoài được xử lý tập trung
+    // trong installQuickVitalMenuViewport bên dưới. Không đặt listener thứ hai
+    // ở đây vì danh sách đã được chuyển ra body khi mở.
 
     // Đóng mọi Modal Dialog / Popup Dialog dạng lớp phủ khi chạm vùng nền bên ngoài panel.
     // Chỉ xử lý khi click đúng nền overlay; click bên trong nội dung không làm đóng hộp thoại.
@@ -10920,7 +10915,11 @@ function toggleHeaderDetails() {
         const viewportHeight = vv ? vv.height : window.innerHeight;
         const margin = 8;
         const maxWidth = Math.max(120, viewportWidth - margin * 2);
+        const maxHeight = Math.max(100, viewportHeight - margin * 2);
         menu.style.maxWidth = maxWidth + 'px';
+        // Tôn trọng visualViewport để menu không bị bàn phím iPhone che khuất.
+        menu.style.maxHeight = maxHeight + 'px';
+        menu.style.overflowY = 'auto';
         menu.style.visibility = 'hidden';
         menu.style.left = '0px';
         menu.style.top = '0px';
@@ -10972,12 +10971,22 @@ function toggleHeaderDetails() {
         window.visualViewport.addEventListener('resize', reposition, {passive:true});
         window.visualViewport.addEventListener('scroll', reposition, {passive:true});
       }
+      // Một điểm xử lý duy nhất: giữ menu mở khi chạm nút chọn nằm ngoài details
+      // (do menu được chuyển lên body), chỉ đóng khi chạm thật sự ra ngoài cả hai.
       document.addEventListener('pointerdown', event => {
-        openedMenus.forEach(details => {
-          const menu = Array.from(document.body.children).find(el => el.dataset.quickMenuOwner === details.dataset.quickMenuId);
-          if (!details.contains(event.target) && menu && !menu.contains(event.target)) details.open = false;
-        });
+        for (const details of Array.from(openedMenus)) {
+          const menu = Array.from(document.body.children).find(
+            el => el.dataset.quickMenuOwner === details.dataset.quickMenuId
+          );
+          const target = event.target;
+          if (details.contains(target) || (menu && menu.contains(target))) continue;
+          details.open = false;
+        }
       }, true);
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        openedMenus.forEach(details => { details.open = false; });
+      });
     })();
 
     initializeSignaturePad();
