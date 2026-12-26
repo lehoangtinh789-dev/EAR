@@ -3562,7 +3562,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
               <label for="pt-hospital" class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Bệnh viện</label>
               <select id="pt-hospital" onchange="handleInstitutionFieldChange('hospital')"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:border-sky-400 focus:outline-none">
-                <option value="">-- Chọn bệnh viện --</option><option value="__other">+ Nhập mới</option>
+                <option value="">-- Chọn bệnh viện --</option><option value="__other">⊕ Nhập mới</option>
               </select>
               <div class="flex gap-1 mt-1">
                 <input id="pt-hospital-other" type="text" placeholder="Nhập tên bệnh viện mới" oninput="handleInstitutionFieldChange('hospital', true)"
@@ -3575,7 +3575,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
               <label for="pt-performing-department" class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Khoa thực hiện</label>
               <select id="pt-performing-department" onchange="handleInstitutionFieldChange('performingDepartment')"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:border-sky-400 focus:outline-none">
-                <option value="">-- Chọn khoa thực hiện --</option><option value="__other">+ Nhập mới</option>
+                <option value="">-- Chọn khoa thực hiện --</option><option value="__other">⊕ Nhập mới</option>
               </select>
               <div class="flex gap-1 mt-1">
                 <input id="pt-performing-department-other" type="text" placeholder="Nhập khoa thực hiện mới" oninput="handleInstitutionFieldChange('performingDepartment', true)"
@@ -3588,7 +3588,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
               <label for="pt-treatment-department" class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Khoa điều trị</label>
               <select id="pt-treatment-department" onchange="handleInstitutionFieldChange('treatmentDepartment')"
                 class="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:border-sky-400 focus:outline-none">
-                <option value="">-- Chọn khoa điều trị --</option><option value="__other">+ Nhập mới</option>
+                <option value="">-- Chọn khoa điều trị --</option><option value="__other">⊕ Nhập mới</option>
               </select>
               <div class="flex gap-1 mt-1">
                 <input id="pt-treatment-department-other" type="text" placeholder="Nhập khoa điều trị mới" oninput="handleInstitutionFieldChange('treatmentDepartment', true)"
@@ -3953,11 +3953,11 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
                   </select>
                   <button id="remove-slot-step-btn" onclick="removeLastTimeSlot()" title="Xóa bớt 1 cột cuối bảng theo bước nhảy"
                     class="hover:bg-rose-900/60 text-rose-300 text-xs font-semibold px-2.5 py-1.5 border-r border-slate-700 active:scale-95 transition whitespace-nowrap">
-                    −5 phút
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> 5 phút
                   </button>
                   <button id="add-slot-step-btn" onclick="addNewTimeSlot()" title="Thêm 1 cột vào bảng theo bước nhảy"
                     class="hover:bg-slate-700 text-slate-100 text-xs font-semibold px-2.5 py-1.5 active:scale-95 transition whitespace-nowrap">
-                    +5 phút
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 5 phút
                   </button>
                 </div>
               </div>
@@ -4351,7 +4351,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
                 </button>
                 <button onclick="openAddDrugModal('bolus')"
                   class="bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition flex items-center gap-1 whitespace-nowrap">
-                  <span>＋</span> <span>Thêm thuốc mới</span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span> <span>Thêm thuốc mới</span>
                 </button>
                 <button type="button" onclick="openMedicationReminderModal()" class="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 whitespace-nowrap"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg> Nhắc nhở</button>
               </div>
@@ -4395,7 +4395,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Khởi chạy bơm tiêm điện / TCI</h3>
               <button onclick="openAddDrugModal('infusion')"
                 class="bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-xl active:scale-95 transition flex items-center gap-1">
-                <span>＋</span> <span>Thêm thuốc truyền mới</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span> <span>Thêm thuốc truyền mới</span>
               </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-1">
@@ -4449,10 +4449,10 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
           <!-- Nhập nhanh Dịch Vào -->
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-sky-300">+ Dịch truyền / Chế phẩm máu (Dịch vào)</span>
+              <span class="text-xs font-bold text-sky-300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> Dịch vào (Dịch truyền / Chế phẩm máu)</span>
               <button onclick="openAddFluidModal()"
                 class="bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-xs font-bold px-2.5 py-1 rounded-xl active:scale-95 transition flex items-center gap-1">
-                <span>＋</span> <span>Thêm dịch mới</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span> <span>Thêm dịch mới</span>
               </button>
             </div>
             <div id="fluid-in-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mb-2 max-h-[145px] overflow-y-auto pr-0.5">
@@ -4464,7 +4464,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
           <!-- Nhập nhanh Dịch Ra (Máu mất, Nước tiểu & Dẫn lưu tùy chỉnh) -->
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-rose-300">- Ghi nhận Dịch ra (Máu mất, Nước tiểu, Dẫn lưu)</span>
+              <span class="text-xs font-bold text-rose-300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> Dịch ra (Máu mất/ Nước tiểu/ Dẫn lưu)</span>
             </div>
             <div id="fluid-out-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[155px] overflow-y-auto pr-0.5">
               <!-- Render động: Máu mất, Nước tiểu & các loại dịch ra tùy chỉnh -->
@@ -4589,7 +4589,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
         <div>
           <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Timeline sự kiện</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">＋ Chọn hoặc Nhập Mốc Sự Kiện Khác</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> Thêm sự kiện khác</h3>
         </div>
         <button onclick="closeCustomEventModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold"><svg class="svg-ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
@@ -4690,7 +4690,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
         <div><label class="block text-slate-400 mb-1">Liều cần dùng</label><div class="flex gap-2"><input id="reminder-dose" type="number" min="0.01" step="any" placeholder="Nhập liều" class="flex-1 min-w-0 bg-slate-800 border border-slate-600 rounded-xl p-2.5 text-sm text-white"/><span id="reminder-unit" class="self-center font-bold text-slate-300">mg</span></div></div>
         <div><label class="block text-slate-400 mb-1">Thời điểm nhắc</label><input id="reminder-datetime" type="datetime-local" class="w-full bg-slate-800 border border-slate-600 rounded-xl p-2.5 text-sm text-white"/></div>
         <p class="reminder-note text-[11px] text-amber-200/80 bg-amber-950/30 border border-amber-500/20 rounded-lg p-2">Chuông/rung và hộp thoại hoạt động khi trang ứng dụng đang mở. Cho phép thông báo nếu trình duyệt yêu cầu.</p>
-        <div class="flex justify-end gap-2"><button onclick="closeMedicationReminderModal()" class="px-3 py-2 rounded-lg bg-slate-700">Đóng</button><button onclick="saveMedicationReminder()" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-extrabold">＋ Tạo nhắc nhở</button></div>
+        <div class="flex justify-end gap-2"><button onclick="closeMedicationReminderModal()" class="px-3 py-2 rounded-lg bg-slate-700">Đóng</button><button onclick="saveMedicationReminder()" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-extrabold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> Tạo nhắc nhở</button></div>
       </div>
     </div>
   </div>
@@ -4708,7 +4708,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
         <div>
           <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Danh mục thuốc tùy chỉnh</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">＋ Thêm Thuốc Mới</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> Thêm Thuốc Mới</h3>
         </div>
         <button onclick="closeAddDrugModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold"><svg class="svg-ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
@@ -4803,7 +4803,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
         <div>
           <span class="text-[10px] uppercase tracking-wider font-bold text-sky-400">Danh mục dịch & Xuất nhập</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">＋ Thêm Loại Dịch Mới</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> Thêm Loại Dịch Mới</h3>
         </div>
         <button onclick="closeAddFluidModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold"><svg class="svg-ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
@@ -5012,7 +5012,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
         </button>
         <div id="print-mode-group" class="inline-flex items-center gap-0.5 sm:gap-1 rounded-xl border border-slate-600 bg-slate-950 p-1 shrink-0" role="group" aria-label="Chế độ in">
           <button type="button" id="print-mode-color" aria-label="In màu" title="In màu" aria-pressed="true" onclick="setPrintColorMode('color')" class="print-mode-option rounded-lg px-2 sm:px-3 py-2 text-xs font-bold bg-sky-600 text-white"><svg class="print-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.3-3.5 1.7 1.7 0 0 1 1.1-3h1.2A4.2 4.2 0 0 0 21 10.3C21 6.3 17 3 12 3Z"/><path d="M7.5 10h.01M10 7h.01M15 7.5h.01M17 11h.01"/></svg><span class="print-action-label">Màu</span></button>
-          <button type="button" id="print-mode-bw" aria-label="In trắng đen" title="In trắng đen" aria-pressed="false" onclick="setPrintColorMode('bw')" class="print-mode-option rounded-lg px-2 sm:px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800"><svg class="print-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 11h.01"/></svg><span class="print-action-label">Trắng đen</span></button>
+          <button type="button" id="print-mode-bw" aria-label="In trắng đen" title="In trắng đen" aria-pressed="false" onclick="setPrintColorMode('bw')" class="print-mode-option rounded-lg px-2 sm:px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.4em;height:1.4em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="print-action-label">Trắng đen</span></button>
         </div>
         <button type="button" onclick="openSignaturePad()" aria-label="Ký trực tiếp" title="Ký trực tiếp" class="print-preview-action bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold px-2 sm:px-3 py-2 rounded-xl shadow">
           <svg class="print-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 9.5-9.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="M12 20h9"/></svg><span class="print-action-label">Ký trực tiếp</span>
@@ -5672,6 +5672,8 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
     let sharedDiagnosisOptions = null;
     let sharedProcedureOptions = null;
     let sharedStaffDirectory = null;
+    // Xóa danh sách nhân viên cũ còn lưu trên trình duyệt.
+    try { localStorage.removeItem(STAFF_DIRECTORY_KEY); } catch (_) {}
     const INSTITUTION_OPTIONS_KEYS = {
       hospital: 'or_institution_hospitals_v1',
       performingDepartment: 'or_institution_performing_departments_v1',
@@ -6860,7 +6862,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
           customFluids: JSON.parse(localStorage.getItem(CUSTOM_FLUIDS_KEY) || '[]'),
           drugOverrides: JSON.parse(localStorage.getItem(DRUG_OVERRIDES_KEY) || '{}'),
           fluidOverrides: JSON.parse(localStorage.getItem(FLUID_OVERRIDES_KEY) || '{}'),
-          staffDirectory: JSON.parse(localStorage.getItem(STAFF_DIRECTORY_KEY) || '{}'),
+          staffDirectory: {},
           diagnosisOptions: JSON.parse(localStorage.getItem(DIAGNOSIS_OPTIONS_KEY) || 'null'),
           procedureOptions: JSON.parse(localStorage.getItem(PROCEDURE_OPTIONS_KEY) || 'null')
         };
@@ -7078,7 +7080,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
         const drafts = [];
         let importedDrugs = null, importedFluids = null;
         let importedDrugOverrides = null, importedFluidOverrides = null;
-        let importedStaffDirectory = null, importedDiagnosisOptions = null, importedProcedureOptions = null;
+        let importedDiagnosisOptions = null, importedProcedureOptions = null;
 
         // Nhận diện các kiểu đóng gói hồ sơ đơn, danh sách, backup cũ/mới và bản nháp hiện tại.
         const containers = [
@@ -7120,7 +7122,6 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
         importedFluids = Array.isArray(config.customFluids) ? config.customFluids : (Array.isArray(config.fluids) ? config.fluids : null);
         importedDrugOverrides = config.drugOverrides && typeof config.drugOverrides === 'object' ? config.drugOverrides : null;
         importedFluidOverrides = config.fluidOverrides && typeof config.fluidOverrides === 'object' ? config.fluidOverrides : null;
-        importedStaffDirectory = config.staffDirectory && typeof config.staffDirectory === 'object' ? config.staffDirectory : null;
         importedDiagnosisOptions = Array.isArray(config.diagnosisOptions) ? config.diagnosisOptions : null;
         importedProcedureOptions = Array.isArray(config.procedureOptions) ? config.procedureOptions : null;
 
@@ -7188,7 +7189,6 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
         if (importedFluids) { localStorage.setItem(CUSTOM_FLUIDS_KEY, JSON.stringify(importedFluids)); customFluids = importedFluids; }
         if (importedDrugOverrides) localStorage.setItem(DRUG_OVERRIDES_KEY, JSON.stringify(importedDrugOverrides));
         if (importedFluidOverrides) localStorage.setItem(FLUID_OVERRIDES_KEY, JSON.stringify(importedFluidOverrides));
-        if (importedStaffDirectory) localStorage.setItem(STAFF_DIRECTORY_KEY, JSON.stringify(importedStaffDirectory));
         if (importedDiagnosisOptions) localStorage.setItem(DIAGNOSIS_OPTIONS_KEY, JSON.stringify(importedDiagnosisOptions));
         if (importedProcedureOptions) localStorage.setItem(PROCEDURE_OPTIONS_KEY, JSON.stringify(importedProcedureOptions));
         renderClinicalOptionLists();
@@ -7329,8 +7329,8 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
     function updateTimeStepButtonsLabel(step) {
       const addBtn = document.getElementById('add-slot-step-btn');
       const remBtn = document.getElementById('remove-slot-step-btn');
-      if (addBtn) addBtn.textContent = `+${step} phút`;
-      if (remBtn) remBtn.textContent = `−${step} phút`;
+      if (addBtn) addBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> ${step} phút`;
+      if (remBtn) remBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> ${step} phút`;
     }
 
     function changeTimeStep(newStep) {
@@ -7380,7 +7380,8 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
 /* F · STAFF DIRECTORY AND CLINICAL LOOKUPS */
     function getStaffDirectory() {
       if (sharedStaffDirectory !== null) return sharedStaffDirectory;
-      try { return JSON.parse(localStorage.getItem(STAFF_DIRECTORY_KEY) || '{}'); } catch (_) { return {}; }
+      // Chỉ dùng danh sách từ đường link ngoài.
+      return {};
     }
 
     function normalizeStaffHeader(value) {
@@ -7524,6 +7525,8 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
       if (!codeEl || !nameEl) return;
       const query = codeEl.value.trim().toLocaleUpperCase('vi');
       const directory = getStaffDirectory();
+      // Chưa tải được danh sách: giữ nguyên họ tên đã có trong phiếu.
+      if (!Object.keys(directory).length) return;
       const exact = directory[query];
       if (exact) {
         nameEl.value = exact.name;
@@ -7764,7 +7767,7 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
       getInstitutionOptions(key).forEach(value => {
         const option = document.createElement('option'); option.value = value; option.textContent = value; select.appendChild(option);
       });
-      const other = document.createElement('option'); other.value = '__other'; other.textContent = '+ Nhập mới'; select.appendChild(other);
+      const other = document.createElement('option'); other.value = '__other'; other.textContent = '⊕ Nhập mới'; select.appendChild(other);
       select.value = Array.from(select.options).some(option => option.value === current) ? current : '';
     }
 
@@ -7855,7 +7858,9 @@ body.light-mode #chart-context-inspector .ci-row.active{background:linear-gradie
       state.patient.age = document.getElementById('pt-age').value;
       state.patient.gender = document.getElementById('pt-gender').value;
       state.patient.id = document.getElementById('pt-id').value;
-      state.patient.weight = parseFloat(document.getElementById('pt-weight').value) || 0;
+      const weightInput = document.getElementById('pt-weight');
+      if (Number(weightInput.value) < 0) { weightInput.value = ''; showToast('Cân nặng không được âm', 'error'); }
+      state.patient.weight = parseFloat(weightInput.value) || 0;
       state.patient.height = parseFloat(document.getElementById('pt-height').value) || 0;
       state.patient.asa = document.getElementById('pt-asa').value;
       state.patient.mallampati = document.getElementById('pt-mallampati').value;
@@ -7954,13 +7959,13 @@ let adminDetailsCloseTimer = null;
     document.addEventListener('pointerdown', event => {
       if (!document.body.classList.contains('admin-details-open')) return;
       const target = event.target;
-      if (target?.closest?.('#header-collapsible-body, #toggle-header-btn, #input-focus-sheet-backdrop')) return;
+      if (target?.closest?.('#header-collapsible-body, #toggle-header-btn')) return;
       toggleHeaderDetails();
     }, true);
 
     // Chặn thao tác nhập liệu và mở dropdown bên ngoài phần hành chính trong thời gian tạm mở.
     (function installAdminDetailsInteractionGuard() {
-      const outsideAdmin = target => !target.closest('#header-collapsible-body, #toggle-header-btn, #input-focus-sheet-backdrop');
+      const outsideAdmin = target => !target.closest('#header-collapsible-body, #toggle-header-btn');
       const blockedTarget = target => target?.closest?.(
         'input, textarea, select, details > summary, [role="combobox"], .vital-quick-select, .patient-choice-btn'
       );
@@ -8238,6 +8243,9 @@ let adminDetailsCloseTimer = null;
       const ignored = new Set(['index','minuteOffset','bpRed']);
       if (Object.entries(slot).some(([key, value]) => !ignored.has(key) && value !== null && value !== undefined && value !== '' && value !== false)) return true;
       if ((state.events || []).some(ev => Number(ev.slotIndex) === index || Number(ev.minuteOffset) === Number(slot.minuteOffset))) return true;
+      const atOrAfter = (date, time) => !!time && getMinuteOffsetForDateTime(date || getDateForTimeNearSlot(time, 0), time) >= Number(slot.minuteOffset);
+      if ((state.fluidsIn || []).some(f => atOrAfter(f.date, f.time))) return true;
+      if ((state.infusions || []).some(inf => atOrAfter(inf.startDate, inf.startTime) || atOrAfter(inf.endDate, inf.endTime))) return true;
       const dateTime = getSlotDateTimeParts(index);
       if ((state.bolusLogs || []).some(log => {
         const d = log.date || getDateForTimeNearSlot(log.time, 0);
@@ -8864,6 +8872,14 @@ let adminDetailsCloseTimer = null;
       const pi = parseFloat(document.getElementById('in-slot-pi').value);
       const peep = parseFloat(document.getElementById('in-slot-peep').value);
       const fio2 = parseFloat(document.getElementById('in-slot-fio2').value);
+
+      // Chỉ cảnh báo, vẫn lưu: giá trị cực đoan có thể là số đo thật.
+      const odd = ['in-sbp','in-dbp','in-map','in-hr','in-spo2','in-etco2','in-rso2','in-cvp','in-temperature','in-bis','in-slot-vt','in-slot-rr','in-slot-pi','in-slot-peep','in-slot-fio2']
+        .map(id => document.getElementById(id))
+        .filter(el => el.value !== '' && (Number(el.value) < Number(el.min) || Number(el.value) > Number(el.max)))
+        .map(el => `${el.closest('.vital-field')?.querySelector('label, span')?.textContent.trim() || el.id}: ${el.value}`);
+      if (sbp >= 0 && dbp >= 0 && dbp >= sbp) odd.push('HA tâm trương không thấp hơn tâm thu');
+      if (odd.length) showToast(`Vui lòng kiểm tra lại (đã lưu): ${odd.join('; ')}`, 'error');
 
       state.slots[idx] = {
         ...state.slots[idx],
@@ -11367,6 +11383,9 @@ let adminDetailsCloseTimer = null;
     function stopInfusion(id) {
       const inf = state.infusions.find(i => i.id === id);
       if (inf) {
+        if (getMinuteOffsetForDateTime(getSlotDateLabel(state.activeSlotIndex), getSlotTimeLabel(state.activeSlotIndex)) < getMinuteOffsetForDateTime(inf.startDate, inf.startTime)) {
+          showToast('Không thể dừng truyền trước giờ bắt đầu', 'error'); return;
+        }
         inf.active = false;
         inf.endTime = getSlotTimeLabel(state.activeSlotIndex);
         inf.endDate = getSlotDateLabel(state.activeSlotIndex);
@@ -11403,7 +11422,12 @@ let adminDetailsCloseTimer = null;
         return;
       }
 
-      inf.drug = newDrug;
+      if (!isActive) {
+const s = getMinuteOffsetForDateTime(newStartDate || inf.startDate, newStart || inf.startTime);
+const e = getMinuteOffsetForDateTime(newEndDate || inf.endDate || getSlotDateLabel(state.activeSlotIndex), newEndRaw || inf.endTime || getSlotTimeLabel(state.activeSlotIndex));
+if (e < s) { showToast('Giờ dừng không thể trước giờ bắt đầu', 'error'); return; }
+}
+inf.drug = newDrug;
       inf.rate = newRate;
       inf.total = null;
       if (newStart) {
@@ -11672,10 +11696,10 @@ let adminDetailsCloseTimer = null;
               class="w-full min-w-0 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-mono font-bold text-white focus:border-rose-400 focus:outline-none" />
           </div>
           <div class="grid grid-cols-4 gap-1">
-            <button onclick="adjustOutput('blood', -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold">-50</button>
-            <button onclick="adjustOutput('blood', 50)" class="bg-rose-950/70 hover:bg-rose-800 text-rose-200 rounded py-1 text-[11px] font-mono font-bold">+50</button>
-            <button onclick="adjustOutput('blood', 100)" class="bg-rose-950/70 hover:bg-rose-800 text-rose-200 rounded py-1 text-[11px] font-mono font-bold">+100</button>
-            <button onclick="adjustOutput('blood', 250)" class="bg-rose-950/70 hover:bg-rose-800 text-rose-200 rounded py-1 text-[11px] font-mono font-bold">+250</button>
+            <button onclick="adjustOutput('blood', -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> 50</button>
+            <button onclick="adjustOutput('blood', 50)" class="bg-rose-950/70 hover:bg-rose-800 text-rose-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 50</button>
+            <button onclick="adjustOutput('blood', 100)" class="bg-rose-950/70 hover:bg-rose-800 text-rose-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 100</button>
+            <button onclick="adjustOutput('blood', 250)" class="bg-rose-950/70 hover:bg-rose-800 text-rose-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 250</button>
           </div>
         </div>
 
@@ -11691,10 +11715,10 @@ let adminDetailsCloseTimer = null;
               class="w-full min-w-0 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1.5 text-sm font-mono font-bold text-white focus:border-amber-400 focus:outline-none" />
           </div>
           <div class="grid grid-cols-4 gap-1">
-            <button onclick="adjustOutput('urine', -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold">-50</button>
-            <button onclick="adjustOutput('urine', 50)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+50</button>
-            <button onclick="adjustOutput('urine', 100)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+100</button>
-            <button onclick="adjustOutput('urine', 250)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold">+250</button>
+            <button onclick="adjustOutput('urine', -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> 50</button>
+            <button onclick="adjustOutput('urine', 50)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 50</button>
+            <button onclick="adjustOutput('urine', 100)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 100</button>
+            <button onclick="adjustOutput('urine', 250)" class="bg-amber-950/70 hover:bg-amber-800 text-amber-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 250</button>
           </div>
         </div>
       `;
@@ -11713,10 +11737,10 @@ let adminDetailsCloseTimer = null;
               ×
             </button>
             <div class="grid grid-cols-4 gap-1">
-              <button onclick="adjustCustomOutput(${jsStr(item.id)}, -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold">-50</button>
-              <button onclick="adjustCustomOutput(${jsStr(item.id)}, 50)" class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 rounded py-1 text-[11px] font-mono font-bold">+50</button>
-              <button onclick="adjustCustomOutput(${jsStr(item.id)}, 100)" class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 rounded py-1 text-[11px] font-mono font-bold">+100</button>
-              <button onclick="adjustCustomOutput(${jsStr(item.id)}, 200)" class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 rounded py-1 text-[11px] font-mono font-bold">+200</button>
+              <button onclick="adjustCustomOutput(${jsStr(item.id)}, -50)" class="bg-slate-900 hover:bg-slate-700 text-slate-300 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> 50</button>
+              <button onclick="adjustCustomOutput(${jsStr(item.id)}, 50)" class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 50</button>
+              <button onclick="adjustCustomOutput(${jsStr(item.id)}, 100)" class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 100</button>
+              <button onclick="adjustCustomOutput(${jsStr(item.id)}, 200)" class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 rounded py-1 text-[11px] font-mono font-bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> 200</button>
             </div>
           </div>
         `;
@@ -12250,7 +12274,7 @@ let adminDetailsCloseTimer = null;
             const baseDate = getPrintMedicationBaseDate();
             const startLabel = `${startDate && startDate !== baseDate ? formatShortDate(startDate)+' ' : ''}${inf.startTime || '--:--'}`;
             const endLabel = inf.endTime ? `${endDate !== startDate && endDate !== baseDate ? formatShortDate(endDate)+' ' : ''}${inf.endTime}` : 'Đang chạy';
-            return `<div class="pl-1">- <strong>${escapeHtmlAttr(inf.drug)}</strong>: ${inf.rate} <span class="font-mono text-[10px] text-slate-700">(${escapeHtmlAttr(startLabel)} → ${escapeHtmlAttr(endLabel)})</span></div>`;
+            return `<div class="pl-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> <strong>${escapeHtmlAttr(inf.drug)}</strong>: ${inf.rate} <span class="font-mono text-[10px] text-slate-700">(${escapeHtmlAttr(startLabel)} → ${escapeHtmlAttr(endLabel)})</span></div>`;
           }).join('');
       }
       document.getElementById('print-drugs-summary').innerHTML = drugsHtml || '<p class="italic text-slate-500">Không ghi nhận thuốc</p>';
@@ -12274,7 +12298,7 @@ let adminDetailsCloseTimer = null;
         .map(([name, info]) => `
           <div class="border-b border-dotted border-slate-300 pb-0.5 last:border-b-0">
             <div class="flex justify-between">
-              <span>+ <strong>${escapeHtmlAttr(name)}</strong>:</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> <strong>${escapeHtmlAttr(name)}</strong>:</span>
               <strong>${info.total} mL</strong>
             </div>
             <div class="pl-2.5 text-[10px] font-mono text-slate-700">
@@ -12294,7 +12318,7 @@ let adminDetailsCloseTimer = null;
       getCustomFluidsOut().forEach(item => {
         const val = (state.outputs.custom && state.outputs.custom[item.id]) || 0;
         if (val > 0) {
-          fluidsHtml += `<div class="flex justify-between"><span>- ${escapeHtmlAttr(item.name)}:</span><strong>${val} mL</strong></div>`;
+          fluidsHtml += `<div class="flex justify-between"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg> ${escapeHtmlAttr(item.name)}:</span><strong>${val} mL</strong></div>`;
         }
       });
 
@@ -13148,107 +13172,59 @@ let adminDetailsCloseTimer = null;
     // Đồng bộ trạng thái khóa khi mở lại hồ sơ / tải lại ứng dụng.
     startMedicationReminderMonitor();
 
-    // Tự đưa trường nhập liệu vào vùng nhìn thấy phía trên bàn phím ảo (iOS Safari/Android).
-    // Ưu tiên cuộn panel/modal đang chứa trường; nếu không có thì cuộn trang.
+    // Giữ ô đang nhập ở trên bàn phím ảo: thêm khoảng đệm rồi tự cuộn.
     (() => {
-      const isMobileLayout = () =>
-        window.matchMedia('(max-width: 1023px)').matches ||
-        (navigator.maxTouchPoints > 0 && window.innerWidth < 1200);
-      // iOS Safari landscape: visualViewport emits several resize/scroll events
-      // while the keyboard animates. Repositioning the page on each event causes
-      // a visible up/down bounce during typing. Let Safari handle the focused
-      // field natively in this orientation; modal panels already scroll internally.
-      const isTouchLandscape = () => navigator.maxTouchPoints > 0 &&
-        window.matchMedia('(orientation: landscape) and (max-width: 1024px)').matches;
+      const vv = window.visualViewport;
+      if (!vv || !navigator.maxTouchPoints) return;
 
-      let activeField = null;
-      let adjustQueued = false;
+      const FIELD = 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]), textarea, [contenteditable="true"]';
+      let padded = null, oldValue = '', oldPriority = '', timer;
 
-      function getVisibleViewport() {
-        const vv = window.visualViewport;
-        return {
-          top: vv ? vv.offsetTop : 0,
-          bottom: vv ? vv.offsetTop + vv.height : window.innerHeight
-        };
+      function findScroller(el) {
+        for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+          if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p;
+        }
+        return document.body;
       }
 
-      function adjustFocusedField() {
-        adjustQueued = false;
-        const field = activeField;
-        if (!field || !field.isConnected || document.activeElement !== field ||
-            !isMobileLayout() || isTouchLandscape() || field.type === 'hidden') return;
+      function reset() {
+        if (padded) padded.style.setProperty('padding-bottom', oldValue, oldPriority);
+        padded = null;
+      }
 
-        const viewport = getVisibleViewport();
-        const rect = field.getBoundingClientRect();
-        const marginTop = 84;
-        const marginBottom = 24;
+      function adjust() {
+        const el = document.activeElement;
+        if (!el?.matches(FIELD)) return reset();
+        if (vv.scale > 1.05) return; // đang phóng to thì không can thiệp
+
+        const box = findScroller(el);
+        reset();
+        padded = box;
+        oldValue = box.style.getPropertyValue('padding-bottom');
+        oldPriority = box.style.getPropertyPriority('padding-bottom');
+
+        const keyboard = window.innerHeight - vv.height;
+        if (keyboard > 100) box.style.setProperty('padding-bottom', keyboard + 'px', 'important');
+
+        const r = el.getBoundingClientRect();
+        const top = vv.offsetTop + 60;
+        const bottom = vv.offsetTop + vv.height - 16;
         let delta = 0;
+        if (r.bottom > bottom) delta = Math.min(r.bottom - bottom, r.top - top);
+        else if (r.top < top) delta = r.top - top;
 
-        if (rect.bottom > viewport.bottom - marginBottom) {
-          delta = rect.bottom - (viewport.bottom - marginBottom);
-        } else if (rect.top < viewport.top + marginTop) {
-          delta = rect.top - (viewport.top + marginTop);
-        }
-        if (Math.abs(delta) < 2) return;
-
-        // Cuộn vùng chứa gần nhất có thể cuộn (ví dụ modal, ngăn kéo hành chính).
-        let parent = field.parentElement;
-        while (parent && parent !== document.body && parent !== document.documentElement) {
-          const style = getComputedStyle(parent);
-          const canScroll = /(auto|scroll|overlay)/.test(style.overflowY) &&
-            parent.scrollHeight > parent.clientHeight + 2;
-          if (canScroll) {
-            const before = parent.scrollTop;
-            parent.scrollTop += delta;
-            if (parent.scrollTop !== before) return;
-          }
-          parent = parent.parentElement;
-        }
-
-        // Cuộn tài liệu; dùng instant để tránh giật khi bàn phím đang chuyển động.
-        window.scrollBy({ top: delta, left: 0, behavior: 'auto' });
+        if (box === document.body) window.scrollBy(0, delta);
+        else box.scrollTop += delta;
       }
 
-      function scheduleAdjustment(delay = 80) {
-        if (adjustQueued) return;
-        adjustQueued = true;
-        window.setTimeout(() => {
-          requestAnimationFrame(adjustFocusedField);
-        }, delay);
-      }
+      const schedule = () => {
+        clearTimeout(timer);
+        timer = setTimeout(adjust, 150);
+      };
 
-      document.addEventListener('focusin', event => {
-        const target = event.target;
-        if (!(target instanceof HTMLElement) ||
-            !target.matches('input:not([type="hidden"]), textarea, select')) return;
-        activeField = target;
-        // Ở iPhone ngang không tự cuộn theo visualViewport: tránh giật trang
-        // khi bàn phím ảo thay đổi chiều cao trong lúc nhập liên tục.
-        if (isTouchLandscape()) return;
-        // Safari thường cập nhật visualViewport sau khi focus và sau khi bàn phím xuất hiện.
-        scheduleAdjustment(250);
-        window.setTimeout(() => scheduleAdjustment(80), 500);
-      }, true);
-
-      document.addEventListener('focusout', event => {
-        if (event.target === activeField) {
-          window.setTimeout(() => {
-            if (document.activeElement !== activeField) activeField = null;
-          }, 100);
-        }
-      }, true);
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => {
-          if (!isTouchLandscape()) scheduleAdjustment(100);
-        });
-        window.visualViewport.addEventListener('scroll', () => {
-          if (!isTouchLandscape()) scheduleAdjustment(100);
-        });
-      }
-      window.addEventListener('orientationchange', () => {
-        if (!isTouchLandscape()) scheduleAdjustment(350);
-      });
+      document.addEventListener('focusin', schedule);
+      document.addEventListener('focusout', schedule);
+      vv.addEventListener('resize', schedule);
     })();
     // Menu chọn nhanh được đưa ra body và tự căn trong visual viewport (đặc biệt Safari/iPhone).
     (() => {
@@ -13766,7 +13742,7 @@ body.light-mode #fullscreen-inputs-dropdown > summary {
 body.light-mode #fullscreen-inputs-dropdown .vital-field,
 body.light-mode #fullscreen-inputs-dropdown > div > .grid > div:has(#in-mac),
 body.light-mode #additional-vitals-fields > div {
-  background:linear-gradient(135deg,#eef6ff 0%,#effaf8 100%) !important;
+  background:linear-gradient(135deg,#c7dcff 0%,#f3f0ff 100%) !important;
   border:2px solid #fff !important;
   box-shadow:0 2px 8px rgba(51,65,85,.055),inset 0 1px 0 rgba(255,255,255,.88) !important;
 }
@@ -13983,34 +13959,34 @@ body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number inp
   box-shadow:none !important;text-shadow:none !important;
 }
 #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input::placeholder { color:#94a3b8 !important;opacity:1; }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range {
-  display:block;width:100%;height:22px;margin:4px 0 0;padding:0;
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range {
+  display:block;width:100%;height:5px;margin:7px 0 1px;padding:0;
   border:0;border-radius:999px;appearance:none;-webkit-appearance:none;
   background:transparent;cursor:pointer;touch-action:pan-y;
   -webkit-tap-highlight-color:transparent;
 }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-runnable-track {
-  height:7px;border-radius:999px;
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-webkit-slider-runnable-track {
+  height:5px;border-radius:999px;
   background:linear-gradient(90deg,var(--range-accent,#159b89) 0%,var(--range-accent,#159b89) var(--range-progress,0%),#dbe3e9 var(--range-progress,0%),#dbe3e9 100%);
   box-shadow:inset 0 1px 2px rgba(15,23,42,.08);
 }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-track {
-  height:7px;border-radius:999px;background:#dbe3e9;box-shadow:inset 0 1px 2px rgba(15,23,42,.08);
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-moz-range-track {
+  height:5px;border-radius:999px;background:#dbe3e9;box-shadow:inset 0 1px 2px rgba(15,23,42,.08);
 }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-progress {
-  height:7px;border-radius:999px;background:var(--range-accent,#159b89);
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-moz-range-progress {
+  height:5px;border-radius:999px;background:var(--range-accent,#159b89);
 }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-thumb {
-  appearance:none;-webkit-appearance:none;width:22px;height:22px;margin-top:-7.5px;
-  border-radius:50%;background:var(--range-accent,#159b89);border:4px solid #fff;
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-webkit-slider-thumb {
+  appearance:none;-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;
+  border-radius:50%;background:var(--range-accent,#159b89);border:3px solid #fff;
   box-shadow:0 2px 8px rgba(15,23,42,.24),0 0 0 1px rgba(255,255,255,.65);
 }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-thumb {
-  width:15px;height:15px;border-radius:50%;background:var(--range-accent,#159b89);
-  border:4px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.24);
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-moz-range-thumb {
+  width:12px;height:12px;border-radius:50%;background:var(--range-accent,#159b89);
+  border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.24);
 }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range:focus-visible { outline:0; }
-#active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range:focus-visible::-webkit-slider-thumb {
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range:focus-visible { outline:0; }
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range:focus-visible::-webkit-slider-thumb {
   box-shadow:0 0 0 4px color-mix(in srgb,var(--range-accent,#159b89) 22%,transparent),0 2px 8px rgba(15,23,42,.24);
 }
 body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
@@ -14024,13 +14000,13 @@ body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vit
 body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field > span { color:#cbd5e1 !important; }
 body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input[type="number"] { color:#f8fafc !important; }
 body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field input::placeholder { color:#64748b !important; }
-body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-runnable-track {
+body:not(.light-mode) #fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-webkit-slider-runnable-track {
   background:linear-gradient(90deg,var(--range-accent,#159b89) 0%,var(--range-accent,#159b89) var(--range-progress,0%),#475569 var(--range-progress,0%),#475569 100%);
 }
-body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-moz-range-track { background:#475569; }
+body:not(.light-mode) #fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-moz-range-track { background:#475569; }
 @media (prefers-reduced-motion:no-preference) {
-  #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range::-webkit-slider-thumb { transition:box-shadow .15s ease,transform .15s ease; }
-  #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field .vital-range:active::-webkit-slider-thumb { transform:scale(1.06); }
+  #fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-webkit-slider-thumb { transition:box-shadow .15s ease,transform .15s ease; }
+  #fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range:active::-webkit-slider-thumb { transform:scale(1.06); }
 }
 </style>
 
@@ -14068,15 +14044,15 @@ body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel .vent-number.vit
 #active-slot-toolbar .clinical-vent-panel .vent-heading {
   color:#8a5a08 !important;
 }
-#active-slot-toolbar .clinical-vent-panel .vital-range::-webkit-slider-runnable-track {
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-webkit-slider-runnable-track {
   background:linear-gradient(90deg,var(--range-accent,#159b89) 0%,var(--range-accent,#159b89) var(--range-progress,0%),
     color-mix(in srgb,var(--range-accent,#159b89) 12%,#fff) var(--range-progress,0%),
     color-mix(in srgb,var(--range-accent,#159b89) 12%,#fff) 100%) !important;
 }
-#active-slot-toolbar .clinical-vent-panel .vital-range::-moz-range-track {
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-moz-range-track {
   background:color-mix(in srgb,var(--range-accent,#159b89) 12%,#fff) !important;
 }
-#active-slot-toolbar .clinical-vent-panel .vital-range::-moz-range-progress {
+#fullscreen-inputs-dropdown#fullscreen-inputs-dropdown .vital-range::-moz-range-progress {
   background:var(--range-accent,#159b89) !important;
 }
 body:not(.light-mode) #active-slot-toolbar .clinical-vent-panel {
@@ -15224,340 +15200,23 @@ html body:not(#_):not(#__) .vital-quick-select[open] > summary svg { transform:r
 
 
 <!-- Input Focus Sheet: chỉ áp dụng cho 7 trường được chỉ định trên phone/tablet -->
-<style id="input-focus-sheet-styles">
-  /* Không để các nút Hủy/Lưu của sheet rơi vào luồng trang khi sheet đóng. */
-  #input-focus-sheet-backdrop { display: none; }
-  @media (max-width: 1024px), (any-pointer: coarse) {
-    #input-focus-sheet-backdrop {
-      display: flex;
-      position: fixed; inset: 0; z-index: 99990;
-      display: flex; align-items: flex-end; justify-content: center;
-      background: rgba(2, 6, 23, .58);
-      -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-      opacity: 0; visibility: hidden; pointer-events: none;
-      transition: opacity .22s ease, visibility .22s ease;
-      overscroll-behavior: contain;
-    }
-    #input-focus-sheet-backdrop.is-open {
-      opacity: 1; visibility: visible; pointer-events: auto;
-    }
-    #input-focus-sheet {
-      width: 100%; max-width: 760px;
-      height: min(520px, var(--ifs-available-height, 70dvh));
-      max-height: calc(var(--ifs-available-height, 70dvh) - 8px);
-      position: absolute; left: 50%;
-      bottom: var(--ifs-keyboard-gap, 0px);
-      transform: translate(-50%, 24px);
-      display: flex; flex-direction: column;
-      overflow: hidden;
-      background: linear-gradient(145deg, #f8fbff 0%, #eef5ff 52%, #f4f1ff 100%); color: #243247;
-      border: 1px solid rgba(148,163,184,.28);
-      border-bottom: 0;
-      border-radius: 22px 22px 0 0;
-      box-shadow: 0 -12px 40px rgba(0,0,0,.28);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      /* Chỉ animate transform khi mở/đóng; không animate kích thước theo bàn phím. */
-      transition: transform .24s cubic-bezier(.2,.8,.2,1);
-      will-change: transform;
-    }
-    #input-focus-sheet-backdrop.is-open #input-focus-sheet {
-      transform: translate(-50%, 0);
-    }
-    #input-focus-sheet .ifs-header {
-      min-height: 58px; flex: 0 0 auto;
-      display: grid; grid-template-columns: 76px minmax(0,1fr) 76px;
-      align-items: center; gap: 8px;
-      padding: 8px 14px;
-      border-bottom: 1px solid rgba(148,163,184,.18);
-    }
-    #input-focus-sheet .ifs-title {
-      min-width: 0; text-align: center; font-size: 14px;
-      line-height: 1.3; font-weight: 750; color: #243247;
-    }
-    #input-focus-sheet button {
-      min-height: 40px; border-radius: 12px; font-size: 13px;
-      font-weight: 700; touch-action: manipulation;
-    }
-    #input-focus-sheet .ifs-cancel { color: #475569; background: linear-gradient(135deg,#f1f5f9,#e8eef7); border: 1px solid #fff; }
-    #input-focus-sheet .ifs-save { color: #23415f; background: linear-gradient(135deg,#ccecff,#dce7ff); border: 1px solid #fff; box-shadow: 0 3px 10px rgba(96,145,190,.16); }
-    #input-focus-sheet .ifs-editor-wrap {
-      flex: 1 1 auto; min-height: 80px; overflow-y: auto;
-      padding: 14px; overscroll-behavior: contain;
-    }
-    #input-focus-sheet .ifs-editor {
-      display: block; width: 100%; min-height: 100%;
-      /* Cho phép bàn phím hệ thống bật ngay khi editor nhận focus. */
-      pointer-events: auto; touch-action: manipulation;
-      resize: none; outline: none;
-      border: 1px solid rgba(148,163,184,.38);
-      border-radius: 16px; background: linear-gradient(145deg,#ffffff,#f5f8ff); color: #243247;
-      padding: 15px; font: 500 17px/1.55 Inter, system-ui, sans-serif;
-      caret-color: #4b91c7;
-      -webkit-appearance: none; appearance: none;
-    }
-    #input-focus-sheet input.ifs-editor { min-height: 64px; height: 100%; }
-    #input-focus-sheet .ifs-editor:focus {
-      border-color: #8bbde0; box-shadow: 0 0 0 3px rgba(139,189,224,.18);
-    }
-    #input-focus-sheet .ifs-suggestions {
-      flex: 0 0 auto; display: flex; gap: 8px;
-      overflow-x: auto; white-space: nowrap;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-      border-top: 1px solid rgba(148,163,184,.2);
-      background: linear-gradient(90deg,#f0f6fc,#f5f2ff); scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    #input-focus-sheet .ifs-suggestions::-webkit-scrollbar { display:none; }
-    #input-focus-sheet .ifs-chip {
-      flex: 0 0 auto; min-height: 36px; padding: 0 13px;
-      color: #405a75; background: linear-gradient(135deg,#e2f1fb,#ecebfa);
-      border: 1px solid rgba(154,184,211,.42); border-radius: 999px;
-    }
-    body.ifs-sheet-open { overflow: hidden !important; overscroll-behavior: none !important; }
-  }
-  @media (max-width: 480px) {
-    #input-focus-sheet { border-radius: 20px 20px 0 0; }
-    #input-focus-sheet .ifs-editor-wrap { padding: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #input-focus-sheet, #input-focus-sheet-backdrop { transition: none !important; }
-  }
+
+<style id="copy-previous-button-color-sync">
+/* Hai nút "Chép mốc trước" dùng chung màu của nút Sinh hiệu. */
+html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g) #active-slot-toolbar button[onclick="inheritVentToCurrentSlot()"] {
+  background:linear-gradient(135deg,#047857,#0f766e) !important;
+  color:#fff !important;
+  border-color:transparent !important;
+}
 </style>
-<script id="input-focus-sheet-script">
-(() => {
-  'use strict';
-  const fieldLabels = {
-    'clinical-allergy': 'Dị ứng',
-    'clinical-findings': 'Bất thường lâm sàng/cận lâm sàng liên quan GMHS',
-    'clinical-history': 'Tiền sử/thuốc liên quan đến GMHS',
-    'airway-note-peripheral': 'Vị trí đặt tĩnh mạch ngoại biên',
-    'airway-note-central': 'Vị trí đặt tĩnh mạch trung tâm',
-    'airway-note-arterial': 'Vị trí đặt động mạch xâm lấn',
-    'airway-notes': 'Diễn biến và lưu ý khác'
-  };
-  // Bao phủ iPad cả dọc và ngang, kể cả iPad Pro có CSS width lớn.
-  // iPadOS có thể báo Safari desktop và chiều rộng lớn; nhận diện thêm bằng
-  // nền tảng MacIntel + cảm ứng đa điểm, đồng thời hỗ trợ iPad dùng trackpad.
-  const mobileTablet = window.matchMedia('(max-width: 1024px), (any-pointer: coarse)');
-  const isIPadOS = /iPad/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  let activeOriginal = null;
-  let activeEditor = null;
-  let savedBodyOverflow = '';
-  let savedScrollY = 0;
-  let viewportRaf = 0;
-  let lastViewportHeight = -1;
-  let lastKeyboardGap = -1;
-
-  const backdrop = document.createElement('div');
-  backdrop.id = 'input-focus-sheet-backdrop';
-  backdrop.setAttribute('aria-hidden', 'true');
-  backdrop.innerHTML = `
-    <section id="input-focus-sheet" role="dialog" aria-modal="true" aria-labelledby="ifs-title">
-      <header class="ifs-header">
-        <button type="button" class="ifs-cancel">Hủy</button>
-        <div class="ifs-title" id="ifs-title"></div>
-        <button type="button" class="ifs-save">Lưu</button>
-      </header>
-      <div class="ifs-editor-wrap"></div>
-      <div class="ifs-suggestions" aria-label="Gợi ý nhanh"></div>
-    </section>`;
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!document.body.contains(backdrop)) document.body.appendChild(backdrop);
-  });
-  if (document.body) document.body.appendChild(backdrop);
-
-  const sheet = backdrop.querySelector('#input-focus-sheet');
-  const editorWrap = backdrop.querySelector('.ifs-editor-wrap');
-  const suggestions = backdrop.querySelector('.ifs-suggestions');
-  const title = backdrop.querySelector('.ifs-title');
-
-  function isEnabled() { return mobileTablet.matches || isIPadOS; }
-
-  // Gộp resize/scroll của visualViewport vào một frame; chỉ cập nhật khi giá trị đổi.
-  function updateViewport() {
-    if (!backdrop.classList.contains('is-open') || viewportRaf) return;
-    viewportRaf = requestAnimationFrame(() => {
-      viewportRaf = 0;
-      if (!backdrop.classList.contains('is-open')) return;
-      const vv = window.visualViewport;
-      const visibleHeight = Math.max(240, vv ? vv.height : window.innerHeight);
-      const offsetTop = vv ? vv.offsetTop : 0;
-      const keyboardGap = Math.max(0, window.innerHeight - visibleHeight - offsetTop);
-      const roundedHeight = Math.round(visibleHeight);
-      const roundedGap = Math.round(keyboardGap);
-      if (Math.abs(roundedHeight - lastViewportHeight) >= 2) {
-        sheet.style.setProperty('--ifs-available-height', roundedHeight + 'px');
-        lastViewportHeight = roundedHeight;
-      }
-      if (Math.abs(roundedGap - lastKeyboardGap) >= 2) {
-        sheet.style.setProperty('--ifs-keyboard-gap', roundedGap + 'px');
-        lastKeyboardGap = roundedGap;
-      }
-    });
-  }
-
-  function suggestionList(id) {
-    if (id === 'clinical-allergy') return ['Không ghi nhận', 'Có'];
-    if (id === 'airway-note-peripheral' || id === 'airway-note-central' || id === 'airway-note-arterial') {
-      return ['Tay trái', 'Tay phải'];
-    }
-    return ['Không ghi nhận'];
-  }
-
-  function addSuggestion(value) {
-    if (!activeEditor) return;
-    const current = activeEditor.value || '';
-    if (activeEditor.tagName === 'TEXTAREA') {
-      activeEditor.value = current.trim() ? current.replace(/\s+$/, '') + '\n' + value : value;
-    } else {
-      activeEditor.value = value;
-    }
-    activeEditor.focus({ preventScroll: true });
-    activeEditor.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-
-  function openSheet(original) {
-    if (!isEnabled() || !original || !document.body.contains(original)) return;
-    if (activeOriginal === original && backdrop.classList.contains('is-open')) return;
-    if (activeOriginal) closeSheet(false);
-
-    activeOriginal = original;
-    savedScrollY = window.scrollY;
-    savedBodyOverflow = document.body.style.overflow;
-    document.body.classList.add('ifs-sheet-open');
-
-    const editor = original.cloneNode(false);
-    editor.removeAttribute('id');
-    editor.removeAttribute('name');
-    editor.removeAttribute('oninput');
-    editor.removeAttribute('onchange');
-    editor.removeAttribute('onkeyup');
-    editor.removeAttribute('onblur');
-    editor.className = 'ifs-editor';
-    editor.removeAttribute('style');
-    editor.value = original.value || '';
-    if (editor.tagName === 'TEXTAREA') {
-      editor.rows = Math.max(4, Math.min(9, Number(original.rows) || 4));
-    }
-    // Đưa editor vào DOM trước khi mở sheet để iOS có thể focus ngay trong
-    // cùng thao tác chạm (không đợi animation hoặc setTimeout).
-    editor.setAttribute('autofocus', '');
-    editor.setAttribute('tabindex', '0');
-    activeEditor = editor;
-    editorWrap.replaceChildren(editor);
-    title.textContent = fieldLabels[original.id] || 'Nhập thông tin';
-
-    suggestions.replaceChildren();
-    suggestionList(original.id).forEach(value => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'ifs-chip';
-      chip.textContent = value;
-      chip.addEventListener('click', () => addSuggestion(value));
-      suggestions.appendChild(chip);
-    });
-
-    backdrop.classList.add('is-open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    updateViewport();
-
-    // DIRECT INPUT: focus đồng bộ ngay trong pointerdown/touch gesture.
-    // Không dùng timeout/animation-end vì iOS có thể chặn bàn phím nếu mất user activation.
-    const editorToFocus = activeEditor;
-    if (editorToFocus && editorToFocus.isConnected) {
-      try {
-        editorToFocus.focus({ preventScroll: true });
-      } catch (_) {
-        editorToFocus.focus();
-      }
-      if (editorToFocus.tagName === 'INPUT' && typeof editorToFocus.select === 'function') {
-        try { editorToFocus.select(); } catch (_) {}
-      }
-    }
-  }
-
-  function closeSheet(commit) {
-    if (!activeOriginal) return;
-    const original = activeOriginal;
-    const editor = activeEditor;
-    if (commit && editor) {
-      original.value = editor.value;
-      const eventName = original.hasAttribute('oninput') ? 'input' :
-        (original.hasAttribute('onchange') ? 'change' : 'input');
-      original.dispatchEvent(new Event(eventName, { bubbles: true }));
-      if (eventName !== 'change' && original.hasAttribute('onchange')) {
-        original.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    }
-    backdrop.classList.remove('is-open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    if (viewportRaf) {
-      cancelAnimationFrame(viewportRaf);
-      viewportRaf = 0;
-    }
-    lastViewportHeight = -1;
-    lastKeyboardGap = -1;
-    if (editor && document.activeElement === editor) editor.blur();
-    document.body.classList.remove('ifs-sheet-open');
-    document.body.style.overflow = savedBodyOverflow;
-    activeOriginal = null;
-    activeEditor = null;
-    editorWrap.replaceChildren();
-    if (window.scrollY !== savedScrollY) window.scrollTo({ top: savedScrollY, behavior: 'instant' });
-  }
-
-  // Bắt ngay lần chạm đầu tiên (kể cả chạm nhãn) và mở bàn phím trong user gesture.
-  document.addEventListener('pointerdown', event => {
-    if (!isEnabled() || backdrop.classList.contains('is-open')) return;
-    let target = event.target;
-    if (target?.tagName === 'LABEL' && target.htmlFor) {
-      target = document.getElementById(target.htmlFor);
-    } else {
-      target = target?.closest?.('input, textarea');
-    }
-    if (!target || !fieldLabels[target.id]) return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    openSheet(target);
-  }, true);
-
-  document.addEventListener('focusin', event => {
-    const target = event.target;
-    if (!isEnabled() || !target || !fieldLabels[target.id]) return;
-    if (backdrop.contains(target)) return;
-    event.preventDefault();
-    target.blur();
-    openSheet(target);
-  }, true);
-
-  backdrop.querySelector('.ifs-cancel').addEventListener('click', () => closeSheet(false));
-  backdrop.querySelector('.ifs-save').addEventListener('click', () => closeSheet(true));
-  backdrop.addEventListener('click', event => {
-    if (event.target === backdrop) closeSheet(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && backdrop.classList.contains('is-open')) {
-      event.preventDefault();
-      closeSheet(false);
-    }
-  });
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', updateViewport, { passive: true });
-    window.visualViewport.addEventListener('scroll', updateViewport, { passive: true });
-  }
-  window.addEventListener('resize', () => {
-    if (!isEnabled() && backdrop.classList.contains('is-open')) closeSheet(false);
-    updateViewport();
-  }, { passive: true });
-  mobileTablet.addEventListener?.('change', event => {
-    if (!event.matches && !isIPadOS && backdrop.classList.contains('is-open')) closeSheet(false);
-  });
-})();
-</script>
-
+<style id="vent-field-color-sync">
+/* Ô thông số máy thở dùng cùng nền và viền với ô sinh hiệu (chế độ sáng). */
+html body.light-mode:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g) #active-slot-toolbar .clinical-vent-panel .vent-number.vital-field {
+  background:linear-gradient(135deg,#c7dcff 0%,#f3f0ff 100%) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 2px 8px rgba(51,65,85,.055),inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+</style>
 </body>
 </html>
 
