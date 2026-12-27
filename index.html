@@ -16006,4 +16006,7 @@ html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f) #tab-panel-medtim
 html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f) #tab-panel-medtimeline .med-legend-bar { background:#b8d8d1 !important; }
 html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f) #tab-panel-medtimeline .med-timeline-bolus-dot { box-shadow:0 1px 3px #0004 !important; }
 html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f) #tab-panel-medtimeline .med-timeline-infusion :is(.med-timeline-infusion-label,.med-timeline-status) { color:var(--med-on) !important; }
+/* Nút mốc sự kiện: bỏ dải sáng inset ở mép trên, giữ bóng đổ. */
+html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f) #app-workspace :is(button[onclick^="stampEvent("],button[onclick="openCustomEventModal()"]) { box-shadow:0 3px 8px rgba(15,23,42,.09) !important; }
+html body:not(#_):not(#__):not(#_c):not(#_d):not(#_e):not(#_f) #app-workspace :is(button[onclick^="stampEvent("],button[onclick="openCustomEventModal()"]):hover { box-shadow:0 4px 10px rgba(15,23,42,.12) !important; }
 </style>
